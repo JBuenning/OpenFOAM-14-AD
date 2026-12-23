@@ -36,7 +36,7 @@ void Foam::reverseInterpolativeFieldMapper::map
 {
     forAll(mapF, i)
     {
-        f[addressing_[i]] += weights_[i]*mapF[i];
+        f[addressing_[i]] += scalarCast<Type>(weights_[i]*mapF[i]);
     }
 }
 

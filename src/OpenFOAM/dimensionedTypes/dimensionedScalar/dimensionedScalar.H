@@ -47,14 +47,65 @@ typedef dimensioned<scalar> dimensionedScalar;
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensionedScalar operator+(const dimensionedScalar&, const scalar);
-dimensionedScalar operator+(const scalar, const dimensionedScalar&);
+// Operators combining a dimensionedScalar and a plain scalar. These are
+// templates so that the dimensionedScalar argument is deduced and never
+// obtained by implicit conversion; otherwise they would compete with the
+// CoDiPack operators for every scalar-scalar operation. The products with a
+// scalar are the general ones in dimensionedType.H.
 
-dimensionedScalar operator-(const dimensionedScalar&, const scalar);
-dimensionedScalar operator-(const scalar, const dimensionedScalar&);
+template<class Type>
+using enableIfScalar =
+    std::enable_if_t<std::is_same<Type, scalar>::value, dimensioned<Type>>;
 
-dimensionedScalar operator*(const dimensionedScalar&, const scalar);
-dimensionedScalar operator/(const scalar, const dimensionedScalar&);
+template<class Type>
+inline enableIfScalar<Type> operator+
+(
+    const dimensioned<Type>& ds1,
+    const scalar s2
+)
+{
+    return ds1 + dimensioned<Type>(s2);
+}
+
+template<class Type>
+inline enableIfScalar<Type> operator+
+(
+    const scalar s1,
+    const dimensioned<Type>& ds2
+)
+{
+    return dimensioned<Type>(s1) + ds2;
+}
+
+template<class Type>
+inline enableIfScalar<Type> operator-
+(
+    const dimensioned<Type>& ds1,
+    const scalar s2
+)
+{
+    return ds1 - dimensioned<Type>(s2);
+}
+
+template<class Type>
+inline enableIfScalar<Type> operator-
+(
+    const scalar s1,
+    const dimensioned<Type>& ds2
+)
+{
+    return dimensioned<Type>(s1) - ds2;
+}
+
+template<class Type>
+inline enableIfScalar<Type> operator/
+(
+    const scalar s1,
+    const dimensioned<Type>& ds2
+)
+{
+    return dimensioned<Type>(s1)/ds2;
+}
 
 dimensionedScalar pow(const dimensionedScalar&, const dimensionedScalar&);
 dimensionedScalar pow3(const dimensionedScalar&);

@@ -401,10 +401,10 @@ public:
             inline longDoubleScalar longDoubleScalarToken() const;
 
             inline bool isScalar() const;
-            inline scalar scalarToken() const;
+            inline doubleScalar scalarToken() const;
 
             inline bool isNumber() const;
-            inline scalar number() const;
+            inline doubleScalar number() const;
 
             inline bool isCompound() const;
             inline const compound& compoundToken() const;

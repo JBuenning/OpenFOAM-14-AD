@@ -46,6 +46,7 @@ $(ints)/lists/labelListIOList.C
 
 primitives/Scalar/longDoubleScalar/longDoubleScalar.C
 primitives/Scalar/doubleScalar/doubleScalar.C
+primitives/Scalar/adScalar/adScalar.C
 primitives/Scalar/floatScalar/floatScalar.C
 primitives/Scalar/scalar/scalar.C
 primitives/Scalar/scalar/incGamma.C

@@ -400,7 +400,7 @@ Foam::scalar Foam::incGammaRatio_Q(const scalar a, const scalar x)
                 }
                 else
                 {
-                    int i = a - 0.5;
+                    int i = passiveValue(a) - 0.5;
                     scalar prod = 1;
                     scalar sum = 0;
 

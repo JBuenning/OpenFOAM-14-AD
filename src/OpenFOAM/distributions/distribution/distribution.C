@@ -82,7 +82,7 @@ Foam::distribution::distribution
     randomGenerator&& rndGen
 )
 :
-    Q_(dict.lookup<scalar>("Q")),
+    Q_(passiveValue(dict.lookup<scalar>("Q"))),
     sampleQ_(sampleQ),
     rndGen_("rndGen", dict, std::move(rndGen))
 {

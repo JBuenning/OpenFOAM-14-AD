@@ -41,7 +41,7 @@ inline Type Foam::Function1s::Constant<Type>::integral
     const scalar x2
 ) const
 {
-    return (x2 - x1)*value_;
+    return scalarCast<Type>((x2 - x1)*value_);
 }
 
 

@@ -340,7 +340,7 @@ Foam::Istream& Foam::ISstream::read(token& t)
                     int64_t int64Val = 0;
                     uint64_t uint64Val = 0;
                     #endif
-                    scalar scalarVal;
+                    doubleScalar scalarVal;
                     if (Foam::read(buf_.cdata(), labelVal))
                     {
                         t = labelVal;
@@ -370,7 +370,7 @@ Foam::Istream& Foam::ISstream::read(token& t)
                 }
                 else
                 {
-                    scalar scalarVal;
+                    doubleScalar scalarVal;
                     if (readScalar(buf_.cdata(), scalarVal))
                     {
                         t = scalarVal;

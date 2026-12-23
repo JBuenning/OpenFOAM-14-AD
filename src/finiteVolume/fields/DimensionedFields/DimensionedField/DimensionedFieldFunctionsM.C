@@ -45,7 +45,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func(tRes.ref().primitiveFieldRef(), df1.primitiveField());                \
+    ::Foam::Func(tRes.ref().primitiveFieldRef(), df1.primitiveField());                \
                                                                                \
     return tRes;                                                               \
 }                                                                              \
@@ -74,7 +74,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func(tRes.ref().primitiveFieldRef(), df1.primitiveField());                \
+    ::Foam::Func(tRes.ref().primitiveFieldRef(), df1.primitiveField());                \
                                                                                \
     tdf1.clear();                                                              \
                                                                                \
@@ -156,7 +156,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             #Func "(" + df1.name() + ',' + df2.name() + ')',                   \
             df1.mesh(),                                                        \
-            Func(df1.dimensions(), df2.dimensions())                           \
+            ::Foam::Func(df1.dimensions(), df2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -191,7 +191,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             tdf2,                                                              \
             #Func "(" + df1.name() + ',' + df2.name() + ')',                   \
-            Func(df1.dimensions(), df2.dimensions())                           \
+            ::Foam::Func(df1.dimensions(), df2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -228,7 +228,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             tdf1,                                                              \
             #Func "(" + df1.name() + ',' + df2.name() + ')',                   \
-            Func(df1.dimensions(), df2.dimensions())                           \
+            ::Foam::Func(df1.dimensions(), df2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -269,7 +269,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
             tdf1,                                                              \
             tdf2,                                                              \
             #Func "(" + df1.name() + ',' + df2.name() + ')',                   \
-            Func(df1.dimensions(), df2.dimensions())                           \
+            ::Foam::Func(df1.dimensions(), df2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -304,11 +304,11 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             #Func "(" + dt1.name() + ',' + df2.name() + ')',                   \
             df2.mesh(),                                                        \
-            Func(dt1.dimensions(), df2.dimensions())                           \
+            ::Foam::Func(dt1.dimensions(), df2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func(tRes.ref().primitiveFieldRef(), dt1.value(), df2.primitiveField());   \
+    ::Foam::Func(tRes.ref().primitiveFieldRef(), dt1.value(), df2.primitiveField());   \
                                                                                \
     return tRes;                                                               \
 }                                                                              \
@@ -345,11 +345,11 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             tdf2,                                                              \
             #Func "(" + dt1.name() + ',' + df2.name() + ')',                   \
-            Func(dt1.dimensions(), df2.dimensions())                           \
+            ::Foam::Func(dt1.dimensions(), df2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func(tRes.ref().primitiveFieldRef(), dt1.value(), df2.primitiveField());   \
+    ::Foam::Func(tRes.ref().primitiveFieldRef(), dt1.value(), df2.primitiveField());   \
                                                                                \
     tdf2.clear();                                                              \
                                                                                \
@@ -382,11 +382,11 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             #Func "(" + df1.name() + ',' + dt2.name() + ')',                   \
             df1.mesh(),                                                        \
-            Func(df1.dimensions(), dt2.dimensions())                           \
+            ::Foam::Func(df1.dimensions(), dt2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func(tRes.ref().primitiveFieldRef(), df1.primitiveField(), dt2.value());   \
+    ::Foam::Func(tRes.ref().primitiveFieldRef(), df1.primitiveField(), dt2.value());   \
                                                                                \
     return tRes;                                                               \
 }                                                                              \
@@ -423,11 +423,11 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         (                                                                      \
             tdf1,                                                              \
             #Func "(" + df1.name() + ',' + dt2.name() + ')',                   \
-            Func(df1.dimensions(), dt2.dimensions())                           \
+            ::Foam::Func(df1.dimensions(), dt2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func(tRes.ref().primitiveFieldRef(), df1.primitiveField(), dt2.value());   \
+    ::Foam::Func(tRes.ref().primitiveFieldRef(), df1.primitiveField(), dt2.value());   \
                                                                                \
     tdf1.clear();                                                              \
                                                                                \

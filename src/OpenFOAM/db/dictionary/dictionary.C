@@ -1139,7 +1139,7 @@ void Foam::dictionary::add(const keyType& k, const label l, bool overwrite)
 
 void Foam::dictionary::add(const keyType& k, const scalar s, bool overwrite)
 {
-    add(new primitiveEntry(k, token(s)), overwrite);
+    add(new primitiveEntry(k, token(passiveValue(s))), overwrite);
 }
 
 

@@ -54,20 +54,20 @@ const Foam::autoPtr<Foam::NamedEnum<Foam::dimensionSet::dimensionType, 7>>
 const Foam::NamedEnum<Foam::dimensionSet::dimensionType, 7>&
     Foam::dimensionSet::dimensionTypeNames_ = dimensionTypeNamesPtr_();
 
-const Foam::scalar Foam::dimensionSet::smallExponent = rootSmall;
+const Foam::doubleScalar Foam::dimensionSet::smallExponent = doubleScalarRootSmall;
 
 
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
 Foam::dimensionSet::dimensionSet
 (
-    const scalar mass,
-    const scalar length,
-    const scalar time,
-    const scalar temperature,
-    const scalar moles,
-    const scalar current,
-    const scalar luminousIntensity
+    const doubleScalar mass,
+    const doubleScalar length,
+    const doubleScalar time,
+    const doubleScalar temperature,
+    const doubleScalar moles,
+    const doubleScalar current,
+    const doubleScalar luminousIntensity
 )
 {
     exponents_[MASS] = mass;
@@ -83,13 +83,13 @@ Foam::dimensionSet::dimensionSet
 Foam::dimensionSet::dimensionSet
 (
     const word& name,
-    const scalar mass,
-    const scalar length,
-    const scalar time,
-    const scalar temperature,
-    const scalar moles,
-    const scalar current,
-    const scalar luminousIntensity
+    const doubleScalar mass,
+    const doubleScalar length,
+    const doubleScalar time,
+    const doubleScalar temperature,
+    const doubleScalar moles,
+    const doubleScalar current,
+    const doubleScalar luminousIntensity
 )
 :
     dimensionSet
@@ -109,11 +109,11 @@ Foam::dimensionSet::dimensionSet
 
 Foam::dimensionSet::dimensionSet
 (
-    const scalar mass,
-    const scalar length,
-    const scalar time,
-    const scalar temperature,
-    const scalar moles
+    const doubleScalar mass,
+    const doubleScalar length,
+    const doubleScalar time,
+    const doubleScalar temperature,
+    const doubleScalar moles
 )
 {
     exponents_[MASS] = mass;
@@ -171,25 +171,25 @@ void Foam::dimensionSet::reset(const dimensionSet& ds)
 
 // * * * * * * * * * * * * * * * Member Operators  * * * * * * * * * * * * * //
 
-Foam::scalar Foam::dimensionSet::operator[](const dimensionType type) const
+Foam::doubleScalar Foam::dimensionSet::operator[](const dimensionType type) const
 {
     return exponents_[type];
 }
 
 
-Foam::scalar& Foam::dimensionSet::operator[](const dimensionType type)
+Foam::doubleScalar& Foam::dimensionSet::operator[](const dimensionType type)
 {
     return exponents_[type];
 }
 
 
-Foam::scalar Foam::dimensionSet::operator[](const label type) const
+Foam::doubleScalar Foam::dimensionSet::operator[](const label type) const
 {
     return exponents_[type];
 }
 
 
-Foam::scalar& Foam::dimensionSet::operator[](const label type)
+Foam::doubleScalar& Foam::dimensionSet::operator[](const label type)
 {
     return exponents_[type];
 }
@@ -333,7 +333,7 @@ Foam::dimensionSet Foam::cmptMag(const dimensionSet& ds)
 }
 
 
-Foam::dimensionSet Foam::pow(const dimensionSet& ds, const scalar p)
+Foam::dimensionSet Foam::pow(const dimensionSet& ds, const doubleScalar p)
 {
     dimensionSet dimPow
     (
@@ -365,13 +365,13 @@ Foam::dimensionSet Foam::pow
 
     dimensionSet dimPow
     (
-        ds[dimensionSet::MASS]*dS.value(),
-        ds[dimensionSet::LENGTH]*dS.value(),
-        ds[dimensionSet::TIME]*dS.value(),
-        ds[dimensionSet::TEMPERATURE]*dS.value(),
-        ds[dimensionSet::MOLES]*dS.value(),
-        ds[dimensionSet::CURRENT]*dS.value(),
-        ds[dimensionSet::LUMINOUS_INTENSITY]*dS.value()
+        ds[dimensionSet::MASS]*passiveValue(dS.value()),
+        ds[dimensionSet::LENGTH]*passiveValue(dS.value()),
+        ds[dimensionSet::TIME]*passiveValue(dS.value()),
+        ds[dimensionSet::TEMPERATURE]*passiveValue(dS.value()),
+        ds[dimensionSet::MOLES]*passiveValue(dS.value()),
+        ds[dimensionSet::CURRENT]*passiveValue(dS.value()),
+        ds[dimensionSet::LUMINOUS_INTENSITY]*passiveValue(dS.value())
     );
 
     return dimPow;

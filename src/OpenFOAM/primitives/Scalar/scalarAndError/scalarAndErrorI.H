@@ -96,7 +96,7 @@ inline scalarAndError magSqr(const scalarAndError& sae)
 //- Return the square root of a scalar-and-error
 inline scalarAndError sqrt(const scalarAndError& sae)
 {
-    const scalar sqrtV = ::sqrt(sae.value);
+    const scalar sqrtV = sqrt(sae.value);
     return scalarAndError(sqrtV, 0.5*sqrtV*sae.error);
 }
 

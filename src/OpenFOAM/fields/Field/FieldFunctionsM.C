@@ -40,7 +40,7 @@ TEMPLATE                                                                       \
 tmp<Field<ReturnType>> Func(const Field<Type>& f)                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f.size()));              \
-    Func(tRes.ref(), f);                                                       \
+    ::Foam::Func(tRes.ref(), f);                                                       \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -48,7 +48,7 @@ TEMPLATE                                                                       \
 tmp<Field<ReturnType>> Func(const SubField<Type>& f)                           \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f.size()));              \
-    Func(tRes.ref(), f);                                                       \
+    ::Foam::Func(tRes.ref(), f);                                                       \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -56,7 +56,7 @@ TEMPLATE                                                                       \
 tmp<Field<ReturnType>> Func(const tmp<Field<Type>>& tf)                        \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type>::New(tf);         \
-    Func(tRes.ref(), tf());                                                    \
+    ::Foam::Func(tRes.ref(), tf());                                                    \
     tf.clear();                                                                \
     return tRes;                                                               \
 }
@@ -124,7 +124,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    Func(tRes.ref(), f1, f2);                                                  \
+    ::Foam::Func(tRes.ref(), f1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -136,7 +136,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    Func(tRes.ref(), f1, f2);                                                  \
+    ::Foam::Func(tRes.ref(), f1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -148,7 +148,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    Func(tRes.ref(), f1, f2);                                                  \
+    ::Foam::Func(tRes.ref(), f1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -160,7 +160,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    Func(tRes.ref(), f1, f2);                                                  \
+    ::Foam::Func(tRes.ref(), f1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -172,7 +172,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type2>::New(tf2);       \
-    Func(tRes.ref(), f1, tf2());                                               \
+    ::Foam::Func(tRes.ref(), f1, tf2());                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -185,7 +185,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type2>::New(tf2);       \
-    Func(tRes.ref(), f1, tf2());                                               \
+    ::Foam::Func(tRes.ref(), f1, tf2());                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -198,7 +198,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type1>::New(tf1);       \
-    Func(tRes.ref(), tf1(), f2);                                               \
+    ::Foam::Func(tRes.ref(), tf1(), f2);                                               \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -211,7 +211,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type1>::New(tf1);       \
-    Func(tRes.ref(), tf1(), f2);                                               \
+    ::Foam::Func(tRes.ref(), tf1(), f2);                                               \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -225,7 +225,7 @@ tmp<Field<ReturnType>> Func                                                    \
 {                                                                              \
     tmp<Field<ReturnType>> tRes =                                              \
         reuseTmpTmp<ReturnType, Type1, Type1, Type2>::New(tf1, tf2);           \
-    Func(tRes.ref(), tf1(), tf2());                                            \
+    ::Foam::Func(tRes.ref(), tf1(), tf2());                                            \
     tf1.clear();                                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
@@ -258,7 +258,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f2.size()));             \
-    Func(tRes.ref(), s1, f2);                                                  \
+    ::Foam::Func(tRes.ref(), s1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -270,7 +270,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f2.size()));             \
-    Func(tRes.ref(), s1, f2);                                                  \
+    ::Foam::Func(tRes.ref(), s1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -282,7 +282,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type2>::New(tf2);       \
-    Func(tRes.ref(), s1, tf2());                                               \
+    ::Foam::Func(tRes.ref(), s1, tf2());                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }
@@ -312,7 +312,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    Func(tRes.ref(), f1, s2);                                                  \
+    ::Foam::Func(tRes.ref(), f1, s2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -324,7 +324,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    Func(tRes.ref(), f1, s2);                                                  \
+    ::Foam::Func(tRes.ref(), f1, s2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -336,7 +336,7 @@ tmp<Field<ReturnType>> Func                                                    \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type1>::New(tf1);       \
-    Func(tRes.ref(), tf1(), s2);                                               \
+    ::Foam::Func(tRes.ref(), tf1(), s2);                                               \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }

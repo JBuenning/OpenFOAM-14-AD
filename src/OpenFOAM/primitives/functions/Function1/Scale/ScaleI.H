@@ -67,7 +67,7 @@ inline Type Foam::Function1s::Scale<Type>::integral
         << "the value is constant"
         << exit(FatalError);
 
-    return Zero;
+    return Type(Zero);
 }
 
 

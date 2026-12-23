@@ -765,7 +765,7 @@ inline bool Foam::token::isScalar() const
      || type_ == LONG_DOUBLE_SCALAR;
 }
 
-inline Foam::scalar Foam::token::scalarToken() const
+inline Foam::doubleScalar Foam::token::scalarToken() const
 {
     if (type_ == FLOAT_SCALAR)
     {
@@ -796,7 +796,7 @@ inline bool Foam::token::isNumber() const
      || isScalar();
 }
 
-inline Foam::scalar Foam::token::number() const
+inline Foam::doubleScalar Foam::token::number() const
 {
     if (type_ == INTEGER_32)
     {

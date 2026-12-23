@@ -362,7 +362,7 @@ void Foam::Field<Type>::map
 
         forAll(localAddrs, j)
         {
-            f[i] += localWeights[j]*mapF[localAddrs[j]];
+            f[i] += scalarCast<Type>(localWeights[j]*mapF[localAddrs[j]]);
         }
     }
 }

@@ -161,7 +161,7 @@ void Foam::processorLduInterface::compressedSend
 
         for (label i=0; i<nm1; i++)
         {
-            fArray[i] = sArray[i] - slast[i%nCmpts];
+            fArray[i] = passiveValue(sArray[i] - slast[i%nCmpts]);
         }
 
         reinterpret_cast<Type&>(fArray[nm1]) = f.last();

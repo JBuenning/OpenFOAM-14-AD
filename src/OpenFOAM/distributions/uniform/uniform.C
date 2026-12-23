@@ -49,7 +49,7 @@ auto Foam::distributions::uniform::Phi(const Type& x, const label q)
     }
     else
     {
-        return integerPow(x, 1 + q)/(1 + q);
+        return eval(integerPow(x, 1 + q)/(1 + q));
     }
 }
 

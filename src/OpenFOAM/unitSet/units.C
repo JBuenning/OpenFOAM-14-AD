@@ -106,12 +106,12 @@ unitSet newRadians()
 
 unitSet newRotations()
 {
-    return unitSet(dimensionSet(0, 0, 0, 0, 0), 0, 1, 2*pi);
+    return unitSet(dimensionSet(0, 0, 0, 0, 0), 0, 1, passiveValue(2*pi));
 }
 
 unitSet newDegrees()
 {
-    return unitSet(dimensionSet(0, 0, 0, 0, 0), 0, 1, pi/180);
+    return unitSet(dimensionSet(0, 0, 0, 0, 0), 0, 1, passiveValue(pi/180));
 }
 
 unitSet length_(dimensionSet(0, 1, 0, 0, 0), 0, 0, 1);
@@ -193,7 +193,7 @@ const Foam::HashTable<Foam::unitSet>& Foam::units::table()
             unitsPtr_->insert
             (
                 iter().keyword(),
-                units*unitSet(dimless, 0, 0, scalar(1))
+                units*unitSet(dimless, 0, 0, doubleScalar(1))
             );
         }
 
@@ -202,7 +202,7 @@ const Foam::HashTable<Foam::unitSet>& Foam::units::table()
         (
             const word& name,
             const unitSet& units,
-            const scalar multiplier
+            const doubleScalar multiplier
         )
         {
             const bool ok =
@@ -247,7 +247,7 @@ const Foam::HashTable<Foam::unitSet>& Foam::units::table()
             token t(tis.nextToken());
             tis.putBack(t);
             word derivedUnitName;
-            scalar multiplier;
+            doubleScalar multiplier;
             if (!t.isNumber())
             {
                 readPunctuation(tis, token::BEGIN_SQR);
@@ -290,15 +290,15 @@ const Foam::HashTable<Foam::unitSet>& Foam::units::table()
             token t(is);
             is.putBack(t);
             unitSet units(units::any);
-            scalar multiplier;
+            doubleScalar multiplier;
             if (!t.isNumber())
             {
                 is >> units;
-                multiplier = pTraits<scalar>(is);
+                multiplier = pTraits<doubleScalar>(is);
             }
             else
             {
-                multiplier = pTraits<scalar>(is);
+                multiplier = pTraits<doubleScalar>(is);
                 is >> units;
             }
 
@@ -357,7 +357,7 @@ void Foam::units::setLength(const unitSet& length)
 
 void Foam::units::setLength(const scalar length)
 {
-    length_.reset(unitSet(dimLength, 0, 0, length));
+    length_.reset(unitSet(dimLength, 0, 0, passiveValue(length)));
 }
 
 

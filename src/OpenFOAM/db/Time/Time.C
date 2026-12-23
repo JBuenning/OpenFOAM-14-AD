@@ -60,7 +60,7 @@ int Foam::Time::precision_(6);
 
 int Foam::Time::curPrecision_(Foam::Time::precision_);
 
-const int Foam::Time::maxPrecision_(3 - log10(small));
+const int Foam::Time::maxPrecision_(3 - std::log10(doubleScalarSmall));
 
 const Foam::scalar Foam::Time::constantValue = -vGreat;
 
@@ -87,7 +87,7 @@ void Foam::Time::adjustDeltaT()
     {
         // Allow the time-step to increase by up to 1%
         // to accommodate the next write time before splitting
-        const label nStepsToNextAction = label(nSteps + 0.99);
+        const label nStepsToNextAction = label(passiveValue(nSteps + 0.99));
 
         // Adjust deltaT if nStepsToNextWrite > 0
         if (nStepsToNextAction > 0)
@@ -283,7 +283,10 @@ void Foam::Time::setControls()
     {
         writeTimeIndex_ = label
         (
-            ((value() - beginTime_) + 0.5*deltaT_)/writeInterval_
+            passiveValue
+            (
+                ((value() - beginTime_) + 0.5*deltaT_)/writeInterval_
+            )
         );
     }
 
@@ -1123,13 +1126,16 @@ void Foam::Time::setWriteInterval(const scalar writeInterval)
             // writeInterval
             writeTimeIndex_ = label
             (
-                ((value() - beginTime_) + 0.5*deltaT_)/writeInterval_
+                passiveValue
+                (
+                    ((value() - beginTime_) + 0.5*deltaT_)/writeInterval_
+                )
             );
         }
         else if (writeControl_ == writeControl::timeStep)
         {
             // Set to the nearest integer
-            writeInterval_ = label(writeInterval + 0.5);
+            writeInterval_ = label(passiveValue(writeInterval + 0.5));
         }
     }
 }
@@ -1230,7 +1236,7 @@ Foam::Time& Foam::Time::operator++()
         switch (writeControl_)
         {
             case writeControl::timeStep:
-                writeTime_ = !(timeIndex_ % label(writeInterval_));
+                writeTime_ = !(timeIndex_ % label(passiveValue(writeInterval_)));
             break;
 
             case writeControl::runTime:
@@ -1238,8 +1244,11 @@ Foam::Time& Foam::Time::operator++()
             {
                 label writeIndex = label
                 (
-                    ((value() - beginTime_) + 0.5*deltaT_)
-                  / writeInterval_
+                    passiveValue
+                    (
+                        ((value() - beginTime_) + 0.5*deltaT_)
+                      / writeInterval_
+                    )
                 );
 
                 if (writeIndex > writeTimeIndex_)
@@ -1254,8 +1263,11 @@ Foam::Time& Foam::Time::operator++()
             {
                 label writeIndex = label
                 (
-                    returnReduce(elapsedCpuTime(), maxOp<double>())
-                  / writeInterval_
+                    passiveValue
+                    (
+                        returnReduce(elapsedCpuTime(), maxOp<double>())
+                      / writeInterval_
+                    )
                 );
                 if (writeIndex > writeTimeIndex_)
                 {
@@ -1269,8 +1281,11 @@ Foam::Time& Foam::Time::operator++()
             {
                 label writeIndex = label
                 (
-                    returnReduce(label(elapsedClockTime()), maxOp<label>())
-                  / writeInterval_
+                    passiveValue
+                    (
+                        returnReduce(label(elapsedClockTime()), maxOp<label>())
+                      / writeInterval_
+                    )
                 );
                 if (writeIndex > writeTimeIndex_)
                 {

@@ -61,7 +61,7 @@ void Foam::Time::readDict()
     if
     (
         writeControl_ == writeControl::timeStep
-     && label(newWriteInterval) < 1
+     && label(passiveValue(newWriteInterval)) < 1
     )
     {
         FatalIOErrorInFunction(controlDict_)

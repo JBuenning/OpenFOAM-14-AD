@@ -30,7 +30,9 @@ License
 
 const Foam::dimensionSet Foam::dimensions::invalid
 (
-    vGreat, vGreat, vGreat, vGreat, vGreat, vGreat, vGreat
+    doubleScalarVGreat, doubleScalarVGreat, doubleScalarVGreat,
+    doubleScalarVGreat, doubleScalarVGreat, doubleScalarVGreat,
+    doubleScalarVGreat
 );
 
 const Foam::dimensionSet Foam::dimensions::dimless(0, 0, 0, 0, 0, 0, 0);

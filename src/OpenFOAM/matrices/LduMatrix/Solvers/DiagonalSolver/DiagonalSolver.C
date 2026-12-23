@@ -67,8 +67,8 @@ Foam::DiagonalSolver<Type, DType, LUType>::solve
     (
         typeName,
         this->fieldName_,
-        Zero,
-        Zero,
+        Type(Zero),
+        Type(Zero),
         Zero,
         true,
         false

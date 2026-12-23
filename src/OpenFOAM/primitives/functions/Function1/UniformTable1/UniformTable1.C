@@ -64,7 +64,7 @@ template<class Type>
 Type Foam::Function1s::UniformTable<Type>::value(scalar x) const
 {
     const scalar nd = (x - low_)/delta_;
-    const label i = nd;
+    const label i = passiveValue(nd);
 
     if (nd < 0 || i > values_.size() - 2)
     {
@@ -90,7 +90,7 @@ Type Foam::Function1s::UniformTable<Type>::integral
 ) const
 {
     NotImplemented;
-    return Zero;
+    return Type(Zero);
 }
 
 

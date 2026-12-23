@@ -358,7 +358,10 @@ inline Scalar sqrtSumSqr(const Scalar a, const Scalar b)
     }
     else
     {
-        return magb < ScalarVSmall ? 0 : magb*sqrt(1 + sqr(maga/magb));
+        return
+            magb < ScalarVSmall
+          ? Scalar(0)
+          : Scalar(magb*sqrt(1 + sqr(maga/magb)));
     }
 }
 
@@ -380,7 +383,10 @@ inline Scalar stabilise(const Scalar s, const Scalar small)
 //- Divide two numbers and protect the result from overflowing
 inline Scalar protectedDivide(const Scalar a, const Scalar b)
 {
-    return mag(a)/ScalarVGreat < mag(b) ? a/b : sign(a)*sign(b)*ScalarVGreat;
+    return
+        mag(a)/ScalarVGreat < mag(b)
+      ? Scalar(a/b)
+      : Scalar(sign(a)*sign(b)*ScalarVGreat);
 }
 
 
@@ -390,7 +396,7 @@ inline Scalar protectedDivideAndClip01(const Scalar a, const Scalar b)
 {
     const Scalar bStar = max(mag(a), mag(b));
 
-    return bStar == 0 ? 0 : max(a*sign(b), 0)/bStar;
+    return bStar == 0 ? Scalar(0) : Scalar(max(a*sign(b), 0)/bStar);
 }
 
 

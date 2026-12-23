@@ -146,13 +146,52 @@ Op(min, min(x, y))
 Op(minMagSqr, (magSqr(x) <= magSqr(y) ? x : y))
 Op(maxMagSqr, (magSqr(x) >= magSqr(y) ? x : y))
 Op(minMod, minMod(x, y))
-Op(and, x && y)
-Op(or, x || y)
-Op(equal, x == y)
-Op(less, x < y)
-Op(lessEq, x <= y)
-Op(greater, x > y)
-Op(greaterEq, x >= y)
+// Comparison and logical operations. The single-type versions return bool
+// rather than T, as T need not be convertible to bool (e.g. adScalar).
+#define BoolOp(opName, op)                                                         \
+                                                                               \
+    template<class T, class T1, class T2>                                      \
+    class opName##Op3                                                          \
+    {                                                                          \
+    public:                                                                    \
+                                                                               \
+        T operator()(const T1& x, const T2& y) const WARNRETURN                \
+        {                                                                      \
+            return op;                                                         \
+        }                                                                      \
+    };                                                                         \
+                                                                               \
+    template<class T1, class T2>                                               \
+    class opName##Op2                                                          \
+    {                                                                          \
+    public:                                                                    \
+                                                                               \
+        T1 operator()(const T1& x, const T2& y) const WARNRETURN               \
+        {                                                                      \
+            return op;                                                         \
+        }                                                                      \
+    };                                                                         \
+                                                                               \
+    template<class T>                                                          \
+    class opName##Op                                                           \
+    {                                                                          \
+    public:                                                                    \
+                                                                               \
+        bool operator()(const T& x, const T& y) const WARNRETURN               \
+        {                                                                      \
+            return op;                                                         \
+        }                                                                      \
+    };
+
+BoolOp(and, x && y)
+BoolOp(or, x || y)
+BoolOp(equal, x == y)
+BoolOp(less, x < y)
+BoolOp(lessEq, x <= y)
+BoolOp(greater, x > y)
+BoolOp(greaterEq, x >= y)
+
+#undef BoolOp
 
 #define UOp(opName, op)                                                        \
                                                                                \

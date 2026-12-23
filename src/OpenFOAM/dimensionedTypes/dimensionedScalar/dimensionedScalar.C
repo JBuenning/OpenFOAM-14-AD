@@ -32,43 +32,6 @@ namespace Foam
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensionedScalar operator+(const dimensionedScalar& ds1, const scalar s2)
-{
-    return ds1 + dimensionedScalar(s2);
-}
-
-
-dimensionedScalar operator+(const scalar s1, const dimensionedScalar& ds2)
-{
-    return dimensionedScalar(s1) + ds2;
-}
-
-
-dimensionedScalar operator-(const dimensionedScalar& ds1, const scalar s2)
-{
-    return ds1 - dimensionedScalar(s2);
-}
-
-
-dimensionedScalar operator-(const scalar s1, const dimensionedScalar& ds2)
-{
-    return dimensionedScalar(s1) - ds2;
-}
-
-
-dimensionedScalar operator*(const dimensionedScalar& ds1, const scalar s2)
-{
-    return ds1 * dimensionedScalar(s2);
-}
-
-
-dimensionedScalar operator/(const scalar s1, const dimensionedScalar& ds2)
-{
-    return dimensionedScalar(s1)/ds2;
-}
-
-
-
 dimensionedScalar pow
 (
     const dimensionedScalar& ds,
@@ -79,7 +42,7 @@ dimensionedScalar pow
     (
         "pow(" + ds.name() + ',' + expt.name() + ')',
         pow(ds.dimensions(), expt),
-        ::pow(ds.value(), expt.value())
+        Foam::pow(ds.value(), expt.value())
     );
 }
 
@@ -145,7 +108,7 @@ dimensionedScalar sqrt(const dimensionedScalar& ds)
     (
         "sqrt(" + ds.name() + ')',
         pow(ds.dimensions(), dimensionedScalar("0.5", dimless, 0.5)),
-        ::sqrt(ds.value())
+        Foam::sqrt(ds.value())
     );
 }
 
@@ -156,7 +119,7 @@ dimensionedScalar cbrt(const dimensionedScalar& ds)
     (
         "cbrt(" + ds.name() + ')',
         pow(ds.dimensions(), dimensionedScalar("(1|3)", dimless, 1.0/3.0)),
-        ::cbrt(ds.value())
+        Foam::cbrt(ds.value())
     );
 }
 
@@ -171,7 +134,7 @@ dimensionedScalar hypot
     (
         "hypot(" + x.name() + ',' + y.name() + ')',
         x.dimensions() + y.dimensions(),
-        ::hypot(x.value(), y.value())
+        Foam::hypot(x.value(), y.value())
     );
 }
 
@@ -267,7 +230,7 @@ dimensionedScalar func(const dimensionedScalar& ds)                            \
     (                                                                          \
         #func "(" + ds.name() + ')',                                           \
         dimless,                                                               \
-        ::func(ds.value())                                                     \
+        Foam::func(ds.value())                                                 \
     );                                                                         \
 }
 
@@ -311,7 +274,7 @@ dimensionedScalar func(const int n, const dimensionedScalar& ds)               \
     (                                                                          \
         #func "(" + name(n) + ',' + ds.name() + ')',                           \
         dimless,                                                               \
-        ::func(n, ds.value())                                                  \
+        Foam::func(n, ds.value())                                              \
     );                                                                         \
 }
 
@@ -331,7 +294,7 @@ dimensionedScalar atan2
     (
         "atan2(" + x.name() + ',' + y.name() + ')',
         atan2(x.dimensions(), y.dimensions()),
-        ::atan2(x.value(), y.value())
+        Foam::atan2(x.value(), y.value())
     );
 }
 

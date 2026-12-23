@@ -33,7 +33,7 @@ License
 Foam::unitSet::unitSet(Istream& is)
 :
     dimensions_(dimless),
-    multiplier_(NaN)
+    multiplier_(doubleScalarNaN)
 {
     is >> *this;
 }
@@ -47,7 +47,7 @@ void Foam::unitSet::read(const word& keyword, const dictionary& dict)
 
     if (!compare(*this, units, false))
     {
-        multiplier_ = scalar(1);
+        multiplier_ = doubleScalar(1);
 
         FatalIOErrorInFunction(dict)
             << "The units " << units.info() << " of " << keyword
@@ -66,7 +66,7 @@ void Foam::unitSet::read(Istream& is)
 
     if (!compare(*this, units, false))
     {
-        multiplier_ = scalar(1);
+        multiplier_ = doubleScalar(1);
 
         FatalIOErrorInFunction(is)
             << "The units " << units.info() << " provided do not have "
@@ -89,7 +89,7 @@ void Foam::unitSet::read
 
     if (!compare(*this, units, false))
     {
-        multiplier_ = scalar(1);
+        multiplier_ = doubleScalar(1);
 
         FatalIOErrorInFunction(dict)
             << "The units " << units.info() << " of " << keyword
@@ -116,7 +116,7 @@ bool Foam::unitSet::readIfPresent
 
         if (!compare(*this, units, false))
         {
-            multiplier_ = scalar(1);
+            multiplier_ = doubleScalar(1);
 
             FatalIOErrorInFunction(dict)
                 << "The units " << units.info() << " of " << keyword
@@ -147,7 +147,7 @@ bool Foam::unitSet::readIfPresent(Istream& is)
 
     if (!unitSet::compare(units, *this, false))
     {
-        multiplier_ = scalar(1);
+        multiplier_ = doubleScalar(1);
 
         FatalIOErrorInFunction(is)
             << "The units " << units.info() << " provided do not have "
@@ -184,7 +184,7 @@ bool Foam::unitSet::readIfPresent
 
     if (!unitSet::compare(units, *this, false))
     {
-        multiplier_ = scalar(1);
+        multiplier_ = doubleScalar(1);
 
         FatalIOErrorInFunction(dict)
             << "The units " << units.info() << " of " << keyword

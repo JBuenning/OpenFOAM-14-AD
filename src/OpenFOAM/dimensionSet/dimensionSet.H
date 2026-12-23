@@ -64,7 +64,7 @@ dimensionSet cmptMultiply(const dimensionSet&, const dimensionSet&);
 dimensionSet cmptDivide(const dimensionSet&, const dimensionSet&);
 dimensionSet cmptMag(const dimensionSet&);
 
-dimensionSet pow(const dimensionSet&, const scalar);
+dimensionSet pow(const dimensionSet&, const doubleScalar);
 dimensionSet pow(const dimensionSet&, const dimensionedScalar&);
 dimensionSet pow(const dimensionedScalar&, const dimensionSet&);
 
@@ -154,7 +154,7 @@ public:
     // Static Data Members
 
         //- A small exponent with which to perform inexact comparisons
-        static const scalar smallExponent;
+        static const doubleScalar smallExponent;
 
 
 private:
@@ -162,14 +162,14 @@ private:
     // Private Data
 
         //- Array of dimension exponents
-        scalar exponents_[nDimensions];
+        doubleScalar exponents_[nDimensions];
 
 
     // Private Member Functions
 
         //- Reset exponents to nearest integer if close to it. Used to
         //  handle reading with insufficient precision.
-        void round(const scalar tol);
+        void round(const doubleScalar tol);
 
 
 public:
@@ -184,13 +184,13 @@ public:
         //  seven dimensions
         dimensionSet
         (
-            const scalar mass,
-            const scalar length,
-            const scalar time,
-            const scalar temperature,
-            const scalar moles,
-            const scalar current,
-            const scalar luminousIntensity
+            const doubleScalar mass,
+            const doubleScalar length,
+            const doubleScalar time,
+            const doubleScalar temperature,
+            const doubleScalar moles,
+            const doubleScalar current,
+            const doubleScalar luminousIntensity
         );
 
         //- Construct a named dimensionSet given individual dimension exponents
@@ -199,24 +199,24 @@ public:
         dimensionSet
         (
             const word& name,
-            const scalar mass,
-            const scalar length,
-            const scalar time,
-            const scalar temperature,
-            const scalar moles,
-            const scalar current,
-            const scalar luminousIntensity
+            const doubleScalar mass,
+            const doubleScalar length,
+            const doubleScalar time,
+            const doubleScalar temperature,
+            const doubleScalar moles,
+            const doubleScalar current,
+            const doubleScalar luminousIntensity
         );
 
         //- Construct given individual dimension exponents for first
         //  five dimensions
         dimensionSet
         (
-            const scalar mass,
-            const scalar length,
-            const scalar time,
-            const scalar temperature,
-            const scalar moles
+            const doubleScalar mass,
+            const doubleScalar length,
+            const doubleScalar time,
+            const doubleScalar temperature,
+            const doubleScalar moles
         );
 
         //- Copy constructor
@@ -269,11 +269,11 @@ public:
 
     // Member Operators
 
-        scalar operator[](const dimensionType) const;
-        scalar& operator[](const dimensionType);
+        doubleScalar operator[](const dimensionType) const;
+        doubleScalar& operator[](const dimensionType);
 
-        scalar operator[](const label) const;
-        scalar& operator[](const label);
+        doubleScalar operator[](const label) const;
+        doubleScalar& operator[](const label);
 
         bool operator==(const dimensionSet&) const;
         bool operator!=(const dimensionSet&) const;
@@ -337,7 +337,7 @@ public:
         );
         friend dimensionSet cmptMag(const dimensionSet&);
 
-        friend dimensionSet pow(const dimensionSet&, const scalar);
+        friend dimensionSet pow(const dimensionSet&, const doubleScalar);
         friend dimensionSet pow(const dimensionSet&, const dimensionedScalar&);
         friend dimensionSet pow(const dimensionedScalar&, const dimensionSet&);
 

@@ -236,7 +236,7 @@ Type Foam::Function1s::Table<Type>::value
     const scalar x0 = values_.first().first();
     const scalar x1 = values_.last().first();
 
-    Type y = Zero;
+    Type y(Zero);
 
     switch (boundsHandling_)
     {
@@ -250,7 +250,7 @@ Type Foam::Function1s::Table<Type>::value
             // Return zero if outside the range
             if (x <= x0 || x >= x1)
             {
-                return Zero;
+                return Type(Zero);
             }
             break;
         }
@@ -293,7 +293,7 @@ Type Foam::Function1s::Table<Type>::integral
     const scalar x0 = values_.first().first();
     const scalar x1 = values_.last().first();
 
-    Type sumY = Zero;
+    Type sumY(Zero);
 
     switch (boundsHandling_)
     {

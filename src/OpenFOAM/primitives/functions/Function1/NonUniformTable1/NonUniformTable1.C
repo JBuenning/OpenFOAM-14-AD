@@ -66,7 +66,7 @@ Foam::Function1s::NonUniformTable<Type>::NonUniformTable
 
         delta_ *= 0.9;
 
-        jumpTable_.setSize((high_ - low_)/delta_ + 1);
+        jumpTable_.setSize(passiveValue((high_ - low_)/delta_ + 1));
 
         label i = 0;
         forAll(jumpTable_, j)
@@ -126,7 +126,7 @@ Type Foam::Function1s::NonUniformTable<Type>::integral
 ) const
 {
     NotImplemented;
-    return Zero;
+    return Type(Zero);
 }
 
 

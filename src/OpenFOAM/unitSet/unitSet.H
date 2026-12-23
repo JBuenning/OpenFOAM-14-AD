@@ -53,7 +53,7 @@ class Ostream;
 
 // Forward declaration of friend functions and operators
 class unitSet;
-unitSet pow(const unitSet&, const scalar);
+unitSet pow(const unitSet&, const doubleScalar);
 const unitSet& operator+(const unitSet&, const unitSet&);
 unitSet operator*(const unitSet&, const unitSet&);
 unitSet operator/(const unitSet&, const unitSet&);
@@ -92,7 +92,7 @@ public:
     // Static Data Members
 
         //- A small exponent with which to perform inexact comparisons
-        static const scalar smallExponent;
+        static const doubleScalar smallExponent;
 
 
 private:
@@ -103,11 +103,11 @@ private:
         dimensionSet dimensions_;
 
         //- Array of dimensionless unit exponents
-        scalar exponents_[nDimlessUnits];
+        doubleScalar exponents_[nDimlessUnits];
 
         //- The conversion multiplier with which to multiply quantities
         //  in this unit in order to recover the quantity in standard units
-        scalar multiplier_;
+        doubleScalar multiplier_;
 
 
     // Private Member Functions
@@ -149,9 +149,9 @@ public:
         unitSet
         (
             const dimensionSet&,
-            const scalar fraction,
-            const scalar angle,
-            const scalar multiplier
+            const doubleScalar fraction,
+            const doubleScalar angle,
+            const doubleScalar multiplier
         );
 
         //- Construct from a dimension set. No dimensionless units. Unity
@@ -238,10 +238,10 @@ public:
     // Member Operators
 
         //- Access the dimension exponents
-        inline scalar operator[](const dimensionSet::dimensionType type) const;
+        inline doubleScalar operator[](const dimensionSet::dimensionType type) const;
 
         //- Access the dimensionless unit exponents
-        inline scalar operator[](const dimlessUnitType type) const;
+        inline doubleScalar operator[](const dimlessUnitType type) const;
 
         //- Disallow default bitwise assignment
         void operator=(const unitSet&) = delete;
@@ -253,7 +253,7 @@ public:
     // Friend Functions
 
         //- Raise to a power
-        friend unitSet pow(const unitSet&, const scalar);
+        friend unitSet pow(const unitSet&, const doubleScalar);
 
 
     // Friend Operators

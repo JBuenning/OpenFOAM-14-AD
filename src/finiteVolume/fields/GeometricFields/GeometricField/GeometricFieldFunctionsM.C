@@ -195,7 +195,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             #Func "(" + gf1.name() + ',' + gf2.name() + ')',                   \
             gf1.mesh(),                                                        \
-            Func(gf1.dimensions(), gf2.dimensions())                           \
+            ::Foam::Func(gf1.dimensions(), gf2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -220,7 +220,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             tgf2,                                                              \
             #Func "(" + gf1.name() + ',' + gf2.name() + ')',                   \
-            Func(gf1.dimensions(), gf2.dimensions())                           \
+            ::Foam::Func(gf1.dimensions(), gf2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -247,7 +247,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             tgf1,                                                              \
             #Func "(" + gf1.name() + ',' + gf2.name() + ')',                   \
-            Func(gf1.dimensions(), gf2.dimensions())                           \
+            ::Foam::Func(gf1.dimensions(), gf2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -283,7 +283,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
             tgf1,                                                              \
             tgf2,                                                              \
             #Func "(" + gf1.name() + ',' + gf2.name() + ')',                   \
-            Func(gf1.dimensions(), gf2.dimensions())                           \
+            ::Foam::Func(gf1.dimensions(), gf2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -324,7 +324,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             #Func "(" + dt1.name() + ',' + gf2.name() + ')',                   \
             gf2.mesh(),                                                        \
-            Func(dt1.dimensions(), gf2.dimensions())                           \
+            ::Foam::Func(dt1.dimensions(), gf2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -360,7 +360,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             tgf2,                                                              \
             #Func "(" + dt1.name() + gf2.name() + ',' + ')',                   \
-            Func(dt1.dimensions(), gf2.dimensions())                           \
+            ::Foam::Func(dt1.dimensions(), gf2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -409,7 +409,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             #Func "(" + gf1.name() + ',' + dt2.name() + ')',                   \
             gf1.mesh(),                                                        \
-            Func(gf1.dimensions(), dt2.dimensions())                           \
+            ::Foam::Func(gf1.dimensions(), dt2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \
@@ -445,7 +445,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
         (                                                                      \
             tgf1,                                                              \
             #Func "(" + gf1.name() + ',' + dt2.name() + ')',                   \
-            Func(gf1.dimensions(), dt2.dimensions())                           \
+            ::Foam::Func(gf1.dimensions(), dt2.dimensions())                           \
         )                                                                      \
     );                                                                         \
                                                                                \

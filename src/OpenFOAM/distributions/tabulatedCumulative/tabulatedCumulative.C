@@ -231,8 +231,8 @@ Foam::distributions::tabulatedCumulative::integralPDFxPow
 
             const scalar integral_xPowE_j_x =
                 e + 1 == 0
-              ? log(x/xStar[iStar])
-              : (xPowE1_i - xPowE1_j)/(e + 1);
+              ? eval(log(x/xStar[iStar]))
+              : eval((xPowE1_i - xPowE1_j)/(e + 1));
 
             return yStar[iStar]*integral_xPowE_j_x;
         };

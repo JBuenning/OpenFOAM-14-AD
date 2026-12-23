@@ -30,6 +30,7 @@ License
 #include "products.H"
 
 #include <cmath>
+#include <type_traits>
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -62,6 +63,17 @@ template<class T>
 inline bool equal(const T& s1, const T& s2)
 {
     return s1 == s2;
+}
+
+
+//- Return the passive (non-differentiated) value of a number.
+//  Identity for the passive arithmetic types; the overloads for the active
+//  type adScalar and its expressions are in adScalar.H.
+template<class T>
+inline constexpr std::enable_if_t<std::is_arithmetic<T>::value, T>
+passiveValue(const T s)
+{
+    return s;
 }
 
 

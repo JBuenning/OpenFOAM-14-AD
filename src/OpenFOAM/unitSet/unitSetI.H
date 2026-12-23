@@ -85,7 +85,7 @@ inline bool Foam::unitSet::standard() const
 
 // * * * * * * * * * * * * * * * Member Operators  * * * * * * * * * * * * * //
 
-inline Foam::scalar Foam::unitSet::operator[]
+inline Foam::doubleScalar Foam::unitSet::operator[]
 (
     const dimensionSet::dimensionType type
 ) const
@@ -94,7 +94,7 @@ inline Foam::scalar Foam::unitSet::operator[]
 }
 
 
-inline Foam::scalar Foam::unitSet::operator[]
+inline Foam::doubleScalar Foam::unitSet::operator[]
 (
     const dimlessUnitType type
 ) const

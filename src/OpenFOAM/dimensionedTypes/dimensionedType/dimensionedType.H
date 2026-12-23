@@ -314,6 +314,19 @@ dimensioned<Type> operator/
     const dimensioned<scalar>&
 );
 
+// Products and quotients with a plain scalar. These are needed because a
+// literal or a scalar expression cannot be converted implicitly to a
+// dimensioned<scalar> via an active scalar (two user-defined conversions).
+
+template<class Type>
+dimensioned<Type> operator*(const scalar, const dimensioned<Type>&);
+
+template<class Type>
+dimensioned<Type> operator*(const dimensioned<Type>&, const scalar);
+
+template<class Type>
+dimensioned<Type> operator/(const dimensioned<Type>&, const scalar);
+
 
 #define PRODUCT_OPERATOR(product, op, opFunc)                                  \
                                                                                \

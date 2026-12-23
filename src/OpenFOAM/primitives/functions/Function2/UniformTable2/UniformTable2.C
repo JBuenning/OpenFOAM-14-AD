@@ -99,10 +99,10 @@ Type Foam::Function2s::UniformTable<Type>::value
 ) const
 {
     const scalar ndx = (x - low_.first())/deltax_;
-    const label ix = ndx;
+    const label ix = passiveValue(ndx);
 
     const scalar ndy = (y - low_.second())/deltay_;
-    const label iy = ndy;
+    const label iy = passiveValue(ndy);
 
     checkRange(x, ndx, ix, y, ndy, iy);
 

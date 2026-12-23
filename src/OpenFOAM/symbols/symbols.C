@@ -133,7 +133,7 @@ void Foam::symbols::tokeniser::splitWord(const word& w, const label lineNumber)
                 word subWord = w(start, i-start);
                 if (isdigit(subWord[0]) || subWord[0] == token::SUBTRACT)
                 {
-                    const scalar s = readScalar(IStringStream(subWord)());
+                    const doubleScalar s = readDoubleScalar(IStringStream(subWord)());
                     push(token(s, lineNumber));
                 }
                 else
@@ -145,7 +145,7 @@ void Foam::symbols::tokeniser::splitWord(const word& w, const label lineNumber)
             {
                 if (isdigit(w[i]))
                 {
-                    const scalar s = readScalar(IStringStream(w[i])());
+                    const doubleScalar s = readDoubleScalar(IStringStream(w[i])());
                     push(token(s, lineNumber));
                 }
                 else
@@ -161,7 +161,7 @@ void Foam::symbols::tokeniser::splitWord(const word& w, const label lineNumber)
         word subWord = w(start, w.size()-start);
         if (isdigit(subWord[0]) || subWord[0] == token::SUBTRACT)
         {
-            push(token(readScalar(IStringStream(subWord)()), lineNumber));
+            push(token(readDoubleScalar(IStringStream(subWord)()), lineNumber));
         }
         else
         {

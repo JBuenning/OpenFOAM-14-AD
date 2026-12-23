@@ -87,7 +87,7 @@ Foam::SmoothSolver<Type, DType, LUType>::solve(Field<Type>& psi) const
     }
     else
     {
-        Type normFactor = Zero;
+        Type normFactor(Zero);
 
         {
             Field<Type> Apsi(psi.size());

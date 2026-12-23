@@ -89,7 +89,8 @@ Foam::IOstream::compressionEnum(const word& compression)
 
 unsigned int Foam::IOstream::highPrecision()
 {
-    static const unsigned int p = log10(1/pow(small, 0.75));
+    static const unsigned int p =
+        std::log10(1/std::pow(doubleScalarSmall, 0.75));
 
     return max(defaultPrecision(), p);
 }
@@ -97,7 +98,7 @@ unsigned int Foam::IOstream::highPrecision()
 
 unsigned int Foam::IOstream::fullPrecision()
 {
-    static const unsigned int p = log10(1/small);
+    static const unsigned int p = std::log10(1/doubleScalarSmall);
 
     return max(defaultPrecision(), p);
 }

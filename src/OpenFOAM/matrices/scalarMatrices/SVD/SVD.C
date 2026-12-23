@@ -346,7 +346,7 @@ Foam::SVD::SVD(const scalarRectangularMatrix& A, const scalar minCondition)
 
                 z = sqrtSumSqr(f, h);
                 S_[j] = z;
-                if (z)
+                if (z != 0)
                 {
                     z = 1.0/z;
                     c = f*z;

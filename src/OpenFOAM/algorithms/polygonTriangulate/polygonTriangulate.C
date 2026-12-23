@@ -64,7 +64,7 @@ Foam::scalar Foam::polygonTriangulate::quality
 
     static const scalar equilateralAnByPSqr = sqrt(scalar(3))/12;
 
-    return PSqr != 0 ? An/PSqr/equilateralAnByPSqr : 0;
+    return PSqr != 0 ? eval(An/PSqr/equilateralAnByPSqr) : scalar(0);
 }
 
 

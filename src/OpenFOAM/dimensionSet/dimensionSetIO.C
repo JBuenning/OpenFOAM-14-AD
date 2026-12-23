@@ -29,12 +29,12 @@ License
 
 // * * * * * * * * * * * * * Private Member Functions  * * * * * * * * * * * //
 
-void Foam::dimensionSet::round(const scalar tol)
+void Foam::dimensionSet::round(const doubleScalar tol)
 {
     for (int i=0; i<dimensionSet::nDimensions; ++i)
     {
-        scalar integralPart;
-        scalar fractionalPart = std::modf(exponents_[i], &integralPart);
+        doubleScalar integralPart;
+        doubleScalar fractionalPart = std::modf(exponents_[i], &integralPart);
 
         if (mag(fractionalPart - 1.0) <= tol)
         {

@@ -72,7 +72,8 @@ static scalar minimaxs(const scalar P)
         0.03611708101884203
     };
 
-    const scalar t = P < 0.5 ? sqrt(-2*log(P)) : sqrt(-2*log(1 - P));
+    const scalar t =
+        P < 0.5 ? eval(sqrt(-2*log(P))) : eval(sqrt(-2*log(1 - P)));
 
     const scalar s =
         t
@@ -135,7 +136,7 @@ Foam::scalar Foam::invIncGammaRatio_P(const scalar a, const scalar P)
         {
             // Eqn. 21
             const scalar u =
-                (B*Q > 1e-8) ? pow(P*Ga*a, 1/a) : exp((-Q/a) - Eu);
+                (B*Q > 1e-8) ? eval(pow(P*Ga*a, 1/a)) : eval(exp((-Q/a) - Eu));
 
             x = u/(1 - (u/(a + 1)));
         }

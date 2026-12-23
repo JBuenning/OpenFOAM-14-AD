@@ -97,7 +97,7 @@ public:
         class versionNumber
         {
             //- The version number
-            scalar versionNumber_;
+            doubleScalar versionNumber_;
 
             //- The version number as an integer
             int index_;
@@ -108,7 +108,7 @@ public:
             // Constructors
 
                 //- Construct from number
-                versionNumber(const scalar num)
+                versionNumber(const doubleScalar num)
                 :
                     versionNumber_(num),
                     index_(numberToIndex(num))
@@ -117,7 +117,7 @@ public:
                 //- Construct from Istream
                 versionNumber(Istream& is)
                 :
-                    versionNumber_(readScalar(is)),
+                    versionNumber_(readDoubleScalar(is)),
                     index_(numberToIndex(versionNumber_))
                 {}
 
@@ -125,9 +125,9 @@ public:
             // Member Functions
 
                 //- Convert a version number into an index
-                int numberToIndex(const scalar num) const
+                int numberToIndex(const doubleScalar num) const
                 {
-                    return int(10*num + small);
+                    return int(10*num + doubleScalarSmall);
                 }
 
                 //- Return major version

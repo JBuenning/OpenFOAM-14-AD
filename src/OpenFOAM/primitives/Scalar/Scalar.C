@@ -115,7 +115,7 @@ Istream& operator>>(Istream& is, Scalar& s)
 
 Ostream& operator<<(Ostream& os, const Scalar s)
 {
-    os.write(s);
+    os.write(passiveValue(s));
     os.check("Ostream& operator<<(Ostream&, const Scalar&)");
     return os;
 }

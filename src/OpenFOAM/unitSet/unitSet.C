@@ -46,7 +46,7 @@ const Foam::autoPtr<Foam::NamedEnum<Foam::unitSet::dimlessUnitType, 2>>
 const Foam::NamedEnum<Foam::unitSet::dimlessUnitType, 2>&
     Foam::unitSet::dimlessUnitTypeNames_ = dimlessUnitTypeNamesPtr_();
 
-const Foam::scalar Foam::unitSet::smallExponent = rootSmall;
+const Foam::doubleScalar Foam::unitSet::smallExponent = doubleScalarRootSmall;
 
 
 // * * * * * * * * * * * * * Private Member Functions  * * * * * * * * * * * //
@@ -89,9 +89,9 @@ bool Foam::unitSet::compare
 Foam::unitSet::unitSet
 (
     const dimensionSet& dimensions,
-    const scalar fraction,
-    const scalar angle,
-    const scalar multiplier
+    const doubleScalar fraction,
+    const doubleScalar angle,
+    const doubleScalar multiplier
 )
 :
     dimensions_(dimensions),
@@ -127,7 +127,7 @@ void Foam::unitSet::reset(const unitSet& units)
 
 // * * * * * * * * * * * * * * * Friend Functions  * * * * * * * * * * * * * //
 
-Foam::unitSet Foam::pow(const unitSet& units, const scalar exp)
+Foam::unitSet Foam::pow(const unitSet& units, const doubleScalar exp)
 {
     if (units.any()) return units;
     if (units.none()) return units::none;

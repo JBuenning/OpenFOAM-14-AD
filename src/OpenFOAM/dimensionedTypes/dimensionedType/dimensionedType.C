@@ -750,6 +750,39 @@ Foam::dimensioned<Type> Foam::operator/
 }
 
 
+template<class Type>
+Foam::dimensioned<Type> Foam::operator*
+(
+    const scalar s,
+    const dimensioned<Type>& dt
+)
+{
+    return dimensioned<scalar>(s)*dt;
+}
+
+
+template<class Type>
+Foam::dimensioned<Type> Foam::operator*
+(
+    const dimensioned<Type>& dt,
+    const scalar s
+)
+{
+    return dimensioned<scalar>(s)*dt;
+}
+
+
+template<class Type>
+Foam::dimensioned<Type> Foam::operator/
+(
+    const dimensioned<Type>& dt,
+    const scalar s
+)
+{
+    return dt/dimensioned<scalar>(s);
+}
+
+
 #define PRODUCT_OPERATOR(product, op, opFunc)                                  \
                                                                                \
 template<class Type1, class Type2>                                             \

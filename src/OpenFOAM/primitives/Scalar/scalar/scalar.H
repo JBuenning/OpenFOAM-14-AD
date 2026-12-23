@@ -39,6 +39,7 @@ SourceFiles
 #include "floatScalar.H"
 #include "doubleScalar.H"
 #include "longDoubleScalar.H"
+#include "adScalar.H"
 #include "scalable.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -64,21 +65,22 @@ namespace Foam
 
 #elif defined(WM_DP)
 
-// Define scalar as a double
+// Define scalar as the active (algorithmically differentiated) type adScalar.
+// doubleScalar remains a passive double.
 
 namespace Foam
 {
-    typedef doubleScalar scalar;
+    typedef adScalar scalar;
 
-    static const scalar great = doubleScalarGreat;
-    static const scalar rootGreat = doubleScalarRootGreat;
-    static const scalar vGreat = doubleScalarVGreat;
-    static const scalar rootVGreat = doubleScalarRootVGreat;
-    static const scalar small = doubleScalarSmall;
-    static const scalar rootSmall = doubleScalarRootSmall;
-    static const scalar vSmall = doubleScalarVSmall;
-    static const scalar rootVSmall = doubleScalarRootVSmall;
-    static const scalar NaN = doubleScalarNaN;
+    static const scalar great = adScalarGreat;
+    static const scalar rootGreat = adScalarRootGreat;
+    static const scalar vGreat = adScalarVGreat;
+    static const scalar rootVGreat = adScalarRootVGreat;
+    static const scalar small = adScalarSmall;
+    static const scalar rootSmall = adScalarRootSmall;
+    static const scalar vSmall = adScalarVSmall;
+    static const scalar rootVSmall = adScalarRootVSmall;
+    static const scalar NaN = adScalarNaN;
 }
 
 #elif defined(WM_LP)

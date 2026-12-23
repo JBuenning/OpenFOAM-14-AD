@@ -47,7 +47,7 @@ Foam::timeControl::timeControlNames_
 
 Foam::label Foam::timeControl::roundDown(const scalar t)
 {
-    return t < 0 ? label(t) - 1 : label(t);
+    return t < 0 ? label(passiveValue(t)) - 1 : label(passiveValue(t));
 }
 
 
@@ -219,7 +219,7 @@ void Foam::timeControl::read(const dictionary& dict)
             {
                 timeIndices_.insert
                 (
-                    int64_t((times_[i] + timeDelta_/2.0)/timeDelta_)
+                    int64_t(passiveValue((times_[i] + timeDelta_/2.0)/timeDelta_))
                 );
             }
 
@@ -320,7 +320,7 @@ bool Foam::timeControl::execute()
         {
             return timeIndices_.found
             (
-                (time_.userTimeValue() + timeDelta_/2)/timeDelta_
+                passiveValue((time_.userTimeValue() + timeDelta_/2)/timeDelta_)
             );
         }
 
@@ -328,8 +328,11 @@ bool Foam::timeControl::execute()
         {
             const label executionIndex = label
             (
-                returnReduce(label(time_.elapsedClockTime()), maxOp<label>())
-               /interval_
+                passiveValue
+                (
+                    returnReduce(label(time_.elapsedClockTime()), maxOp<label>())
+                   /interval_
+                )
             );
             if (executionIndex > executionIndex_)
             {
@@ -343,8 +346,11 @@ bool Foam::timeControl::execute()
         {
             const label executionIndex = label
             (
-                returnReduce(time_.elapsedCpuTime(), maxOp<double>())
-               /interval_
+                passiveValue
+                (
+                    returnReduce(time_.elapsedCpuTime(), maxOp<double>())
+                   /interval_
+                )
             );
             if (executionIndex > executionIndex_)
             {

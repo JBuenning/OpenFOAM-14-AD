@@ -41,7 +41,7 @@ inline Foam::label Foam::Function1s::NonUniformTable<Type>::index
     }
 
     const scalar nd = (x - low_)/delta_;
-    const label j = nd;
+    const label j = passiveValue(nd);
 
     label i = jumpTable_[j];
 
