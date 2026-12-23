@@ -121,7 +121,7 @@ bool Foam::fileFormats::VTKsurfaceFormat<Face>::read
             );
         forAll(region, i)
         {
-            zones[i] = label(region[i]);
+            zones[i] = label(passiveValue(region[i]));
         }
     }
     else if (reader.cellData().foundObject<scalarIOField>("STLSolidLabeling"))
@@ -133,7 +133,7 @@ bool Foam::fileFormats::VTKsurfaceFormat<Face>::read
             );
         forAll(region, i)
         {
-            zones[i] = label(region[i]);
+            zones[i] = label(passiveValue(region[i]));
         }
     }
 

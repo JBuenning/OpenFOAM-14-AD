@@ -928,7 +928,7 @@ Foam::TriPatchIntersection<SrcPatchType, TgtPatchType>::circumDistSqr
     return
         crSqr.second() < 0
       ? - vGreat
-      : magSqr(points[pointi] - crSqr.first()) - crSqr.second();
+      : eval(magSqr(points[pointi] - crSqr.first()) - crSqr.second());
 }
 
 

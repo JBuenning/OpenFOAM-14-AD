@@ -160,7 +160,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func                                                                       \
+    ::Foam::Func                                                               \
     (                                                                          \
         tRes.ref().primitiveFieldRef(),                                        \
         df1.primitiveField(),                                                  \
@@ -195,7 +195,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func                                                                       \
+    ::Foam::Func                                                               \
     (                                                                          \
         tRes.ref().primitiveFieldRef(),                                        \
         df1.primitiveField(),                                                  \
@@ -232,7 +232,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func                                                                       \
+    ::Foam::Func                                                               \
     (                                                                          \
         tRes.ref().primitiveFieldRef(),                                        \
         df1.primitiveField(),                                                  \
@@ -273,7 +273,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
         )                                                                      \
     );                                                                         \
                                                                                \
-    Func                                                                       \
+    ::Foam::Func                                                               \
     (                                                                          \
         tRes.ref().primitiveFieldRef(),                                        \
         df1.primitiveField(),                                                  \
@@ -320,7 +320,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
     const DimensionedField<Type2, GeoMesh, PrimitiveField>& df2                \
 )                                                                              \
 {                                                                              \
-    return Func(dimensioned<Type1>(t1), df2);                                  \
+    return ::Foam::Func(dimensioned<Type1>(t1), df2);                          \
 }                                                                              \
                                                                                \
                                                                                \
@@ -363,7 +363,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
     const tmp<DimensionedField<Type2, GeoMesh, PrimitiveField>>& tdf2          \
 )                                                                              \
 {                                                                              \
-    return Func(dimensioned<Type2>(t1), tdf2);                                 \
+    return ::Foam::Func(dimensioned<Type2>(t1), tdf2);                         \
 }
 
 
@@ -398,7 +398,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
     const Type2& t2                                                            \
 )                                                                              \
 {                                                                              \
-    return Func(df1, dimensioned<Type2>(t2));                                  \
+    return ::Foam::Func(df1, dimensioned<Type2>(t2));                          \
 }                                                                              \
                                                                                \
                                                                                \
@@ -441,7 +441,7 @@ tmp<DimensionedField<ReturnType, GeoMesh, Field>> Func                         \
     const Type2& t2                                                            \
 )                                                                              \
 {                                                                              \
-    return Func(tdf1, dimensioned<Type2>(t2));                                 \
+    return ::Foam::Func(tdf1, dimensioned<Type2>(t2));                         \
 }
 
 

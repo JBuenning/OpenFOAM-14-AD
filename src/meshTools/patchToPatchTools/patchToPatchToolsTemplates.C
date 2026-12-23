@@ -112,7 +112,7 @@ Foam::tmp<Foam::Field<Type>> Foam::patchToPatchTools::interpolate
     forAll(localOtherFaces, facei)
     {
         scalar sumW = 0;
-        Type sumWF = Zero;
+        Type sumWF(Zero);
 
         forAll(localOtherFaces[facei], i)
         {
@@ -162,7 +162,7 @@ Foam::tmp<Foam::Field<Type>> Foam::patchToPatchTools::interpolate
     forAll(localOtherFaces, facei)
     {
         scalar sumW = 0;
-        Type sumWF = Zero;
+        Type sumWF(Zero);
 
         forAll(localOtherFaces[facei], i)
         {

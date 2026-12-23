@@ -36,7 +36,7 @@ inline Type Foam::pointMVCWeight::interpolate
 {
     const labelList& vertices = psip.mesh()().cellPoints()[cellIndex_];
 
-    Type t = Zero;
+    Type t(Zero);
     forAll(vertices, i)
     {
         t += psip[vertices[i]]*weights_[i];

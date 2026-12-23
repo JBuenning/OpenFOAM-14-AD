@@ -122,7 +122,7 @@ Foam::tmp<Foam::Field<Type>> Foam::levelSetAverage
         const face& f = patch.poly().localFaces()[fI];
 
         scalar a = 0;
-        Type r = Zero;
+        Type r(Zero);
 
         for(label eI = 0; eI < f.size(); ++ eI)
         {

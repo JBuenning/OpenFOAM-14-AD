@@ -311,7 +311,7 @@ Type average(const UList<Type>& f)
         WarningInFunction
             << "empty field, returning zero" << endl;
 
-        return Zero;
+        return Type(Zero);
     }
 }
 

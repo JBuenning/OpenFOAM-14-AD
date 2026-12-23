@@ -202,6 +202,34 @@ Foam::dimensioned<Type>::dimensioned
 (
     const word& name,
     const dimensionSet& dims,
+    const Foam::zero
+)
+:
+    name_(name),
+    dimensions_(dims),
+    value_(Zero)
+{}
+
+
+template<class Type>
+Foam::dimensioned<Type>::dimensioned
+(
+    const dimensionSet& dims,
+    const Foam::zero
+)
+:
+    dimensions_(dims),
+    value_(Zero)
+{
+    name_ = ::Foam::name(value_);
+}
+
+
+template<class Type>
+Foam::dimensioned<Type>::dimensioned
+(
+    const word& name,
+    const dimensionSet& dims,
     const dictionary& dict
 )
 :

@@ -79,7 +79,7 @@ Foam::Matrix<Form, Type>::Matrix(const label m, const label n, const zero)
         const label mn = size();
         for (label i=0; i<mn; i++)
         {
-            v_[i] = Zero;
+            v_[i] = Type(Zero);
         }
     }
 }

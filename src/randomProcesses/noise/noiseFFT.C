@@ -301,7 +301,7 @@ Foam::Pair<Foam::scalarField> Foam::noiseFFT::Ldelta
     scalar fl = f1/sqrt(fratio);
     scalar fu = fratio*fl;
 
-    label istart = label(fl/deltaf);
+    label istart = label(passiveValue(fl/deltaf));
     label j = 0;
 
     for (label i = istart; i<Lf.size(); i++)
@@ -350,7 +350,7 @@ Foam::Pair<Foam::scalarField> Foam::noiseFFT::Pdelta
     scalar fl = f1/sqrt(fratio);
     scalar fu = fratio*fl;
 
-    label istart = label(fl/deltaf + 1.0 - small);
+    label istart = label(passiveValue(fl/deltaf + 1.0 - small));
     label j = 0;
 
     for (label i = istart; i<Pf.size(); i++)

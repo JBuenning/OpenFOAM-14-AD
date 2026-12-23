@@ -340,7 +340,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
     const GeometricField<Type2, GeoMesh, PrimitiveField>& gf2                  \
 )                                                                              \
 {                                                                              \
-    return Func(dimensioned<Type1>(t1), gf2);                                  \
+    return ::Foam::Func(dimensioned<Type1>(t1), gf2);                          \
 }                                                                              \
                                                                                \
                                                                                \
@@ -378,7 +378,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
     const tmp<GeometricField<Type2, GeoMesh, PrimitiveField>>& tgf2            \
 )                                                                              \
 {                                                                              \
-    return Func(dimensioned<Type1>(t1), tgf2);                                 \
+    return ::Foam::Func(dimensioned<Type1>(t1), tgf2);                         \
 }
 
 
@@ -425,7 +425,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
     const Type2& t2                                                            \
 )                                                                              \
 {                                                                              \
-    return Func(gf1, dimensioned<Type2>(t2));                                  \
+    return ::Foam::Func(gf1, dimensioned<Type2>(t2));                          \
 }                                                                              \
                                                                                \
                                                                                \
@@ -463,7 +463,7 @@ tmp<GeometricField<ReturnType, GeoMesh, Field>> Func                           \
     const Type2& t2                                                            \
 )                                                                              \
 {                                                                              \
-    return Func(tgf1, dimensioned<Type2>(t2));                                 \
+    return ::Foam::Func(tgf1, dimensioned<Type2>(t2));                         \
 }
 
 

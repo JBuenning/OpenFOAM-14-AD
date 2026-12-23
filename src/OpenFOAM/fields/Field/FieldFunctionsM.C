@@ -76,7 +76,7 @@ TEMPLATE                                                                       \
 tmp<Field<ReturnType>> operator Op(const Field<Type>& f)                       \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f.size()));              \
-    OpFunc(tRes.ref(), f);                                                     \
+    ::Foam::OpFunc(tRes.ref(), f);                                             \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -84,7 +84,7 @@ TEMPLATE                                                                       \
 tmp<Field<ReturnType>> operator Op(const SubField<Type>& f)                    \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f.size()));              \
-    OpFunc(tRes.ref(), f);                                                     \
+    ::Foam::OpFunc(tRes.ref(), f);                                             \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -92,7 +92,7 @@ TEMPLATE                                                                       \
 tmp<Field<ReturnType>> operator Op(const tmp<Field<Type>>& tf)                 \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type>::New(tf);         \
-    OpFunc(tRes.ref(), tf());                                                  \
+    ::Foam::OpFunc(tRes.ref(), tf());                                          \
     tf.clear();                                                                \
     return tRes;                                                               \
 }
@@ -370,7 +370,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    OpFunc(tRes.ref(), f1, f2);                                                \
+    ::Foam::OpFunc(tRes.ref(), f1, f2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -382,7 +382,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    OpFunc(tRes.ref(), f1, f2);                                                \
+    ::Foam::OpFunc(tRes.ref(), f1, f2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -394,7 +394,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    OpFunc(tRes.ref(), f1, f2);                                                \
+    ::Foam::OpFunc(tRes.ref(), f1, f2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -406,7 +406,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    OpFunc(tRes.ref(), f1, f2);                                                \
+    ::Foam::OpFunc(tRes.ref(), f1, f2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -418,7 +418,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type2>::New(tf2);       \
-    OpFunc(tRes.ref(), f1, tf2());                                             \
+    ::Foam::OpFunc(tRes.ref(), f1, tf2());                                     \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -431,7 +431,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type2>::New(tf2);       \
-    OpFunc(tRes.ref(), f1, tf2());                                             \
+    ::Foam::OpFunc(tRes.ref(), f1, tf2());                                     \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -444,7 +444,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type1>::New(tf1);       \
-    OpFunc(tRes.ref(), tf1(), f2);                                             \
+    ::Foam::OpFunc(tRes.ref(), tf1(), f2);                                     \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -457,7 +457,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type1>::New(tf1);       \
-    OpFunc(tRes.ref(), tf1(), f2);                                             \
+    ::Foam::OpFunc(tRes.ref(), tf1(), f2);                                     \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -471,7 +471,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 {                                                                              \
     tmp<Field<ReturnType>> tRes =                                              \
         reuseTmpTmp<ReturnType, Type1, Type1, Type2>::New(tf1, tf2);           \
-    OpFunc(tRes.ref(), tf1(), tf2());                                          \
+    ::Foam::OpFunc(tRes.ref(), tf1(), tf2());                                  \
     tf1.clear();                                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
@@ -501,7 +501,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f2.size()));             \
-    OpFunc(tRes.ref(), s1, f2);                                                \
+    ::Foam::OpFunc(tRes.ref(), s1, f2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -513,7 +513,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f2.size()));             \
-    OpFunc(tRes.ref(), s1, f2);                                                \
+    ::Foam::OpFunc(tRes.ref(), s1, f2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -525,7 +525,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type2>::New(tf2);       \
-    OpFunc(tRes.ref(), s1, tf2());                                             \
+    ::Foam::OpFunc(tRes.ref(), s1, tf2());                                     \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }
@@ -552,7 +552,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    OpFunc(tRes.ref(), f1, s2);                                                \
+    ::Foam::OpFunc(tRes.ref(), f1, s2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -564,7 +564,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes(new Field<ReturnType>(f1.size()));             \
-    OpFunc(tRes.ref(), f1, s2);                                                \
+    ::Foam::OpFunc(tRes.ref(), f1, s2);                                        \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -576,7 +576,7 @@ tmp<Field<ReturnType>> operator Op                                             \
 )                                                                              \
 {                                                                              \
     tmp<Field<ReturnType>> tRes = reuseTmp<ReturnType, Type1>::New(tf1);       \
-    OpFunc(tRes.ref(), tf1(), s2);                                             \
+    ::Foam::OpFunc(tRes.ref(), tf1(), s2);                                     \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }

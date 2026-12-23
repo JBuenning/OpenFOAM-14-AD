@@ -242,7 +242,7 @@ Type Foam::face::average
     // Compute an estimate of the centre and the field average as the average
     // of the point values
     point pAvg = Zero;
-    Type fldAvg = Zero;
+    Type fldAvg(Zero);
     forAll(*this, pi)
     {
         pAvg += ps[operator[](pi)];
@@ -269,7 +269,7 @@ Type Foam::face::average
     // Compute the area-weighted sum of the average field values on each
     // triangle
     scalar sumAn = 0;
-    Type sumAnf = Zero;
+    Type sumAnf(Zero);
     forAll(*this, pi)
     {
         const point& p = ps[operator[](pi)];

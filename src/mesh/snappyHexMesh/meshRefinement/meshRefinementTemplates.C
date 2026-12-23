@@ -69,7 +69,7 @@ T Foam::meshRefinement::gAverage
             << exit(FatalError);
     }
 
-    T sum = Zero;
+    T sum(Zero);
     label n = 0;
 
     forAll(values, i)

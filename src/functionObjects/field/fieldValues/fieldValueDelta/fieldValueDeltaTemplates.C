@@ -34,7 +34,7 @@ Type Foam::functionObjects::fieldValues::fieldValueDelta::applyOperation
     const Type& value2
 ) const
 {
-    Type result = Zero;
+    Type result(Zero);
 
     switch (operation_)
     {

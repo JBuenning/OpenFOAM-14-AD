@@ -68,7 +68,12 @@ public:
         //- Construct from point
         inline STLpoint(const point& pt)
         :
-            Vector<float>(float(pt.x()), float(pt.y()), float(pt.z()))
+            Vector<float>
+            (
+                float(passiveValue(pt.x())),
+                float(passiveValue(pt.y())),
+                float(passiveValue(pt.z()))
+            )
         {}
 
         //- Construct from istream

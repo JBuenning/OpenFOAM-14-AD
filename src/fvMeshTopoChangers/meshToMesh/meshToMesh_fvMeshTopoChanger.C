@@ -51,7 +51,7 @@ bool Foam::fvMeshTopoChangers::meshToMesh::forward() const
 {
     return
         cycle_ == 0
-     || int((mesh().time().userTimeValue() - begin_)/cycle_) % 2 == 0;
+     || int(passiveValue((mesh().time().userTimeValue() - begin_)/cycle_)) % 2 == 0;
 }
 
 
@@ -138,7 +138,7 @@ Foam::fvMeshTopoChangers::meshToMesh::meshToMesh
 
     forAll(times_, i)
     {
-        timeIndices_.insert(int64_t((times_[i] + timeDelta_/2.0)/timeDelta_));
+        timeIndices_.insert(int64_t(passiveValue((times_[i] + timeDelta_/2.0)/timeDelta_)));
     }
 }
 
@@ -164,7 +164,7 @@ Foam::scalar Foam::fvMeshTopoChangers::meshToMesh::timeToNextMesh() const
     {
         const scalar meshTime = this->meshTime();
 
-        if (cycle_ == 0 || int((time.userTimeValue() - begin_)/cycle_) % 2 == 0)
+        if (cycle_ == 0 || int(passiveValue((time.userTimeValue() - begin_)/cycle_)) % 2 == 0)
         {
             forAll(times_, i)
             {
@@ -233,7 +233,7 @@ bool Foam::fvMeshTopoChangers::meshToMesh::update()
     // Obtain the mesh time and index from the user time
     // repeating or cycling the mesh sequence if required
     scalar meshTime = this->meshTime();
-    const int64_t timeIndex = int64_t((meshTime + timeDelta_/2)/timeDelta_);
+    const int64_t timeIndex = int64_t(passiveValue((meshTime + timeDelta_/2)/timeDelta_));
 
     if (timeIndices_.found(timeIndex))
     {

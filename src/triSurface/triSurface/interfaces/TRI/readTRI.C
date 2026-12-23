@@ -70,9 +70,9 @@ bool Foam::triSurface::readTRI(const fileName& TRIfileName)
 
         STLpoint p
         (
-            readScalar(lineStream),
-            readScalar(lineStream),
-            readScalar(lineStream)
+            readDoubleScalar(lineStream),
+            readDoubleScalar(lineStream),
+            readDoubleScalar(lineStream)
         );
 
         if (!lineStream) break;
@@ -82,18 +82,18 @@ bool Foam::triSurface::readTRI(const fileName& TRIfileName)
         (
             STLpoint
             (
-                readScalar(lineStream),
-                readScalar(lineStream),
-                readScalar(lineStream)
+                readDoubleScalar(lineStream),
+                readDoubleScalar(lineStream),
+                readDoubleScalar(lineStream)
             )
         );
         STLpoints.append
         (
             STLpoint
             (
-                readScalar(lineStream),
-                readScalar(lineStream),
-                readScalar(lineStream)
+                readDoubleScalar(lineStream),
+                readDoubleScalar(lineStream),
+                readDoubleScalar(lineStream)
             )
         );
 

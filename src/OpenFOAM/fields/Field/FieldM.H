@@ -268,8 +268,10 @@ void checkFields
                                                                                \
     /* loop through fields performing f1 OP1 f2 OP2 f3 */                      \
     List_FOR_ALL(f1, i)                                                        \
-        List_ELEM(f1, f1P, i) OP1 List_ELEM(f2, f2P, i)                        \
-                              OP2 List_ELEM(f3, f3P, i);                       \
+        List_ELEM(f1, f1P, i) OP1 scalarCast<typeF1>                           \
+        (                                                                      \
+            List_ELEM(f2, f2P, i) OP2 List_ELEM(f3, f3P, i)                    \
+        );                                                                     \
     List_END_FOR_ALL                                                           \
 
 
@@ -286,7 +288,8 @@ void checkFields
                                                                                \
     /* loop through fields performing f1 OP1 s OP2 f2 */                       \
     List_FOR_ALL(f1, i)                                                        \
-        List_ELEM(f1, f1P, i) OP1 (s) OP2 List_ELEM(f2, f2P, i);               \
+        List_ELEM(f1, f1P, i) OP1                                              \
+            scalarCast<typeF1>((s) OP2 List_ELEM(f2, f2P, i));                 \
     List_END_FOR_ALL                                                           \
 
 
@@ -303,7 +306,8 @@ void checkFields
                                                                                \
     /* loop through fields performing f1 OP1 s OP2 f2 */                       \
     List_FOR_ALL(f1, i)                                                        \
-        List_ELEM(f1, f1P, i) OP1 List_ELEM(f2, f2P, i) OP2 (s);               \
+        List_ELEM(f1, f1P, i) OP1                                              \
+            scalarCast<typeF1>(List_ELEM(f2, f2P, i) OP2 (s));                 \
     List_END_FOR_ALL                                                           \
 
 

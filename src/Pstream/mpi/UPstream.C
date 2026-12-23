@@ -277,7 +277,7 @@ void Foam::sumReduce
     reduce(twoScalars, sumOp<vector2D>(), tag, communicator);
 
     Value = twoScalars.x();
-    Count = twoScalars.y();
+    Count = passiveValue(twoScalars.y());
 }
 
 

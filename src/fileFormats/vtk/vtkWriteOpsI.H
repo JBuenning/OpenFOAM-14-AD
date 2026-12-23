@@ -42,7 +42,7 @@ inline Foam::floatScalar Foam::vtkWriteOps::cast(const floatScalar& x)
 template<class Scalar>
 inline Foam::floatScalar Foam::vtkWriteOps::cast(const Scalar& x)
 {
-    return sign(x)*floatScalar(min(mag(x), floatScalarVGreat));
+    return sign(x)*floatScalar(passiveValue(min(mag(x), floatScalarVGreat)));
 }
 
 

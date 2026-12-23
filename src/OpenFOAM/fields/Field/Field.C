@@ -358,7 +358,7 @@ void Foam::Field<Type>::map
         const labelList& localAddrs = mapAddressing[i];
         const scalarList& localWeights = mapWeights[i];
 
-        f[i] = Zero;
+        f[i] = Type(Zero);
 
         forAll(localAddrs, j)
         {

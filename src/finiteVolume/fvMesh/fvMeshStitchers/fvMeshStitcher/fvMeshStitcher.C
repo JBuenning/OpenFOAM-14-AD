@@ -2211,7 +2211,7 @@ Foam::fvMeshStitcher::openness() const
         (
             "openness",
             mag(fvc::surfaceIntegrate(mesh_.Sf()))*mesh_.V()
-           /max
+           /Foam::max
             (
                 mag(fvc::surfaceSum(cmptMag(mesh_.Sf())))(),
                 (small*sqr(cbrt(mesh_.V())))()

@@ -79,7 +79,7 @@ void Foam::UList<T>::operator=(const zero)
 {
     List_ACCESS(T, (*this), vp);
     List_FOR_ALL((*this), i)
-        List_ELEM((*this), vp, i) = Zero;
+        List_ELEM((*this), vp, i) = T(Zero);
     List_END_FOR_ALL
 }
 

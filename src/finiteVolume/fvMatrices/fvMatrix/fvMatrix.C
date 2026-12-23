@@ -245,8 +245,8 @@ void Foam::fvMatrix<Type>::setValue
 
                 forAll(patches, i)
                 {
-                    internalCoeffs_[patches[i]][patchFaces[i]] = Zero;
-                    boundaryCoeffs_[patches[i]][patchFaces[i]] = Zero;
+                    internalCoeffs_[patches[i]][patchFaces[i]] = Type(Zero);
+                    boundaryCoeffs_[patches[i]][patchFaces[i]] = Type(Zero);
                 }
             }
         }

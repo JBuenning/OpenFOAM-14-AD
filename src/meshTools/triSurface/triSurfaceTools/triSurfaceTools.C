@@ -2613,8 +2613,8 @@ Foam::triSurface Foam::triSurfaceTools::delaunay2D(const List<vector2D>& pts)
     label doubleI = 0;
     forAll(pts, i)
     {
-        geompackVertices[doubleI++] = pts[i][0];
-        geompackVertices[doubleI++] = pts[i][1];
+        geompackVertices[doubleI++] = passiveValue(pts[i][0]);
+        geompackVertices[doubleI++] = passiveValue(pts[i][1]);
     }
 
     // Storage for triangles

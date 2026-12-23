@@ -48,7 +48,7 @@ Foam::radiationModels::absorptionEmissionModels::interpolationLookUpTable::index
             dim
            *Foam::min
             (
-                Foam::max(label((indices[i] - min_[i])/delta_[i]), 0),
+                Foam::max(label(passiveValue((indices[i] - min_[i])/delta_[i])), 0),
                 dim_[i]
             );
     }
@@ -60,7 +60,7 @@ Foam::radiationModels::absorptionEmissionModels::interpolationLookUpTable::index
         (
             Foam::max
             (
-                label((indices[iLastdim] - min_[iLastdim])/delta_[iLastdim]),
+                label(passiveValue((indices[iLastdim] - min_[iLastdim])/delta_[iLastdim])),
                 0
             ),
             dim_[iLastdim]
@@ -83,7 +83,7 @@ Foam::radiationModels::absorptionEmissionModels::interpolationLookUpTable::index
         (
             Foam::max
             (
-                label((indice - min_[i])/delta_[i]),
+                label(passiveValue((indice - min_[i])/delta_[i])),
                 0
             ),
             dim_[i]

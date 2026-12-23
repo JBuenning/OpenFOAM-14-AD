@@ -118,6 +118,13 @@ public:
         //  with a name obtained from the value
         dimensioned(const Type&);
 
+        //- Construct given name and dimensions with zero value
+        //  (Zero cannot be converted implicitly to an active scalar)
+        dimensioned(const word&, const dimensionSet&, const Foam::zero);
+
+        //- Construct given dimensions with zero value
+        dimensioned(const dimensionSet&, const Foam::zero);
+
         //- Construct from a dimensioned<Type> changing the name.
         dimensioned(const word&, const dimensioned<Type>&);
 

@@ -245,7 +245,7 @@ void Foam::plenumPressureFvPatchScalarField::updateCoeffs()
 
     // Relaxation fraction
     const scalar oneByFraction = timeScale_/dt;
-    const scalar fraction = oneByFraction < 1.0 ? 1.0 : 1.0/oneByFraction;
+    const scalar fraction = oneByFraction < 1.0 ? scalar(1.0) : scalar(1.0/oneByFraction);
 
     // Set the new value
     operator==((1.0 - fraction)*p_old + fraction*p_new);

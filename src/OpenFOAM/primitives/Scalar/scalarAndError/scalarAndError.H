@@ -99,6 +99,18 @@ public:
             error(small*mag(v))
         {}
 
+        //- Construct from a passive number (which cannot be converted
+        //  implicitly to scalar first)
+        template
+        <
+            class T,
+            class = std::enable_if_t<std::is_arithmetic<T>::value>
+        >
+        inline scalarAndError(const T& v)
+        :
+            scalarAndError(scalar(v))
+        {}
+
         //- Construct from a scalar and an error
         inline scalarAndError(const scalar v, const scalar e)
         :

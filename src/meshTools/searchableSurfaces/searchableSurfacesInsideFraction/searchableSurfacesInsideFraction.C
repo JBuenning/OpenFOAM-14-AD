@@ -61,7 +61,7 @@ Foam::tmp<Foam::scalarField> Foam::searchableSurfaces::insideFraction
         mesh,
         pointLengthScale,
         maxEqOp<scalar>(),
-        -vGreat
+        scalar(-vGreat)
     );
 
     // Step 2. Calculate a signed distance field from the surface

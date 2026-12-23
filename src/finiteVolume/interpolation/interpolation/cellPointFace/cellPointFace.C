@@ -254,7 +254,7 @@ Type Foam::interpolations::cellPointFace<Type>::interpolate
     scalar phi[4], phiCandidate[4];
     label tetLabelCandidate[2], tetPointLabels[2];
 
-    Type t = Zero;
+    Type t(Zero);
 
     // only use face information when the position is on a face
     if (facei < 0)

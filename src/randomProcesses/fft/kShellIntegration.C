@@ -75,7 +75,10 @@ Foam::Pair<Foam::scalarField> Foam::kShellMean
     const label tnp = Ek.size();
     const label NoSubintervals = label
     (
-        pow(scalar(tnp), 1.0/vector::dim)*pow(1.0/vector::dim, 0.5) - 0.5
+        passiveValue
+        (
+            pow(scalar(tnp), 1.0/vector::dim)*pow(1.0/vector::dim, 0.5) - 0.5
+        )
     );
 
     scalarField k1D(NoSubintervals);

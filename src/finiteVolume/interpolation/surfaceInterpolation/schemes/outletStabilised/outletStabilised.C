@@ -121,7 +121,7 @@ inline Foam::outletStabilised<Type>::correction
                         if (mesh_.isInternalFace(facei))
                         {
                             // Remove correction
-                            corr[facei] = Zero;
+                            corr[facei] = Type(Zero);
                         }
                     }
                 }

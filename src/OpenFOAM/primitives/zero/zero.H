@@ -91,6 +91,16 @@ public:
         {
             return 0;
         }
+
+        //- Return 0 for CoDiPack active types (e.g. adScalar), which have a
+        //  Tape type. This makes Zero convertible to scalar in one step.
+        //  Note: assigning Zero to an existing active scalar is ambiguous
+        //  (operator=(double) or operator=(adScalar)); use s = scalar(Zero).
+        template<class T, class = typename T::Tape>
+        inline operator T() const
+        {
+            return T(0.0);
+        }
 };
 
 

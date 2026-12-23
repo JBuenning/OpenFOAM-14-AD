@@ -426,6 +426,15 @@ public:
 void writeEntry(Ostream& os, const dimensionSet& value);
 
 
+//- Power with an active exponent. Dimensions are passive, so the exponent's
+//  passive value is used.
+template<class T, class = std::enable_if_t<isAdExpression<T>::value>>
+inline dimensionSet pow(const dimensionSet& ds, const T& p)
+{
+    return pow(ds, passiveValue(p));
+}
+
+
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 } // End namespace Foam

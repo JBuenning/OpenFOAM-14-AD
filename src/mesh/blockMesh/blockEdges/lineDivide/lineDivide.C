@@ -68,7 +68,7 @@ Foam::lineDivide::lineDivide
         forAll(gd, sectioni)
         {
             scalar nDivFrac = gd[sectioni].nDivFraction();
-            secnDivs[sectioni] = label(nDivFrac*nDiv + 0.5);
+            secnDivs[sectioni] = label(passiveValue(nDivFrac*nDiv + 0.5));
             sumSecnDivs += secnDivs[sectioni];
 
             // Find the section with the largest number of divisions

@@ -415,7 +415,7 @@ Foam::fvMeshStitcherTools::synchronisedBoundaryField
         const scalar v = cFvp.owner() ? neighbourWeight : ownerWeight;
 
         syncFieldb[patchi] =
-            w*syncFieldb[patchi] + (flip ? -v : +v)*fieldbNbr[patchi];
+            w*syncFieldb[patchi] + (flip ? scalar(-v) : v)*fieldbNbr[patchi];
     }
 
     return tsyncFieldb;

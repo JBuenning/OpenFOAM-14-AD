@@ -345,6 +345,97 @@ AD_BINARY_FUNCTION(atan2)
 #undef AD_BINARY_FUNCTION
 
 
+// Binary functions of a non-scalar argument (e.g. a field or a dimensioned
+// scalar) and a CoDiPack expression, e.g. max(field, 1 - x). The expression
+// does not deduce to scalar, so it is evaluated to an adScalar and the call is
+// forwarded to the overload for scalar (found by argument-dependent lookup on
+// the other argument).
+
+template<class T>
+using isAdNonActiveExpression = std::integral_constant
+<
+    bool,
+    isAdExpression<T>::value && !std::is_same<T, adScalar>::value
+>;
+
+template<class T>
+using isAdNonScalar = std::integral_constant
+<
+    bool,
+    !isAdExpression<T>::value && !std::is_arithmetic<T>::value
+>;
+
+#define AD_EXPRESSION_ARG_FUNCTION(func)                                       \
+template                                                                       \
+<                                                                              \
+    class A,                                                                   \
+    class E,                                                                   \
+    std::enable_if_t                                                           \
+    <                                                                          \
+        isAdNonScalar<A>::value && isAdNonActiveExpression<E>::value,         \
+        int                                                                    \
+    > = 0                                                                      \
+>                                                                              \
+inline auto func(const A& a, const E& e)                                       \
+ -> decltype(func(a, std::declval<const adScalar&>()))                         \
+{                                                                              \
+    return func(a, adScalar(e));                                               \
+}                                                                              \
+                                                                               \
+template                                                                       \
+<                                                                              \
+    class E,                                                                   \
+    class A,                                                                   \
+    std::enable_if_t                                                           \
+    <                                                                          \
+        isAdNonScalar<A>::value && isAdNonActiveExpression<E>::value,         \
+        int                                                                    \
+    > = 0                                                                      \
+>                                                                              \
+inline auto func(const E& e, const A& a)                                       \
+ -> decltype(func(std::declval<const adScalar&>(), a))                         \
+{                                                                              \
+    return func(adScalar(e), a);                                               \
+}
+
+AD_EXPRESSION_ARG_FUNCTION(max)
+AD_EXPRESSION_ARG_FUNCTION(min)
+AD_EXPRESSION_ARG_FUNCTION(pow)
+AD_EXPRESSION_ARG_FUNCTION(hypot)
+AD_EXPRESSION_ARG_FUNCTION(atan2)
+
+#undef AD_EXPRESSION_ARG_FUNCTION
+
+
+// Compound assignment of active scalars to integers, e.g. label *= scalar in
+// generic code instantiated for label. As for double, the result is
+// truncated; integers carry no derivatives.
+
+#define AD_INTEGER_COMPOUND_ASSIGNMENT(op)                                     \
+template                                                                       \
+<                                                                              \
+    class I,                                                                   \
+    class T,                                                                   \
+    std::enable_if_t                                                           \
+    <                                                                          \
+        std::is_integral<I>::value && isAdExpression<T>::value,               \
+        int                                                                    \
+    > = 0                                                                      \
+>                                                                              \
+inline I& operator op(I& i, const T& s)                                        \
+{                                                                              \
+    i op passiveValue(s);                                                      \
+    return i;                                                                  \
+}
+
+AD_INTEGER_COMPOUND_ASSIGNMENT(+=)
+AD_INTEGER_COMPOUND_ASSIGNMENT(-=)
+AD_INTEGER_COMPOUND_ASSIGNMENT(*=)
+AD_INTEGER_COMPOUND_ASSIGNMENT(/=)
+
+#undef AD_INTEGER_COMPOUND_ASSIGNMENT
+
+
 // Transcendental functions.  The call is qualified to avoid infinite
 // recursion through argument-dependent lookup of Foam::func.
 #define transFunc(func)                                                        \
