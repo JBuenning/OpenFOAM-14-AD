@@ -81,8 +81,11 @@ namespace codi {
 
   /// Function overload for operator +
   template<typename Real, typename Arg>
-  CODI_INLINE ExpressionInterface<Real, Arg> const& operator+(ExpressionInterface<Real, Arg> const& arg) {
-    return arg;
+  // OpenFOAM-14-AD patch: return the expression's own type, not its base class.
+  // A base-class reference is sliced when it is passed by value to a deduced
+  // template parameter (e.g. Foam::operator*(Type, const VectorSpace&)).
+  CODI_INLINE Arg const& operator+(ExpressionInterface<Real, Arg> const& arg) {
+    return arg.cast();
   }
 
   /// @}

@@ -493,17 +493,6 @@ public:
 };
 
 
-// Expressions may also be deduced as their CoDiPack base class
-template<class Impl>
-class pTraits<codi::ExpressionInterface<doubleScalar, Impl>>
-:
-    public pTraits<Scalar>
-{
-public:
-
-    using pTraits<Scalar>::pTraits;
-};
-
 
 
 inline Scalar jn(const int n, const Scalar& s)
