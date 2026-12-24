@@ -37,7 +37,7 @@ surfaceScalarField murf
         mesh
     ),
     mesh,
-    1
+    dimensionedScalar(dimless, 1)
 );
 
 surfaceScalarField Mrf

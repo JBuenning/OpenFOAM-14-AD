@@ -37,14 +37,14 @@ int USERD_get_var_value_at_specific
         if (isScalar[nVar])
         {
             volScalarField scalarField(fieldObject,mesh);
-            values[0] = scalarField[nNode];
+            values[0] = passiveValue(scalarField[nNode]);
         }
         else if (isVector[nVar])
         {
             volVectorField vectorField(fieldObject,mesh);
-            values[0] = vectorField[nNode].x();
-            values[1] = vectorField[nNode].y();
-            values[2] = vectorField[nNode].z();
+            values[0] = passiveValue(vectorField[nNode].x());
+            values[1] = passiveValue(vectorField[nNode].y());
+            values[2] = passiveValue(vectorField[nNode].z());
         }
         else
         {

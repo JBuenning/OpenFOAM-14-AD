@@ -449,7 +449,7 @@ void Foam::chemkinReader::addReaction
     scalar sumExp = 0.0;
     forAll(lhs, i)
     {
-        sumExp += lhs[i].exponent;
+        sumExp += scalar(lhs[i].exponent);
     }
     scalar Afactor = pow(concFactor, sumExp - 1.0);
 
@@ -460,7 +460,7 @@ void Foam::chemkinReader::addReaction
         sumExp = 0.0;
         forAll(rhs, i)
         {
-            sumExp += rhs[i].exponent;
+            sumExp += scalar(rhs[i].exponent);
         }
         AfactorRev = pow(concFactor, sumExp - 1.0);
     }

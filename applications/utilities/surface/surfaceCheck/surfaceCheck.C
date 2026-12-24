@@ -141,7 +141,7 @@ labelList countBins
         }
         else
         {
-            index = label((val - min)*dist);
+            index = label(passiveValue((val - min)*dist));
 
             if ((index < 0) || (index >= nBins))
             {

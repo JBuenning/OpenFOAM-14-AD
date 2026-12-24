@@ -334,7 +334,7 @@ Foam::phaseSystem::phaseSystem
         phaseModel* referencePhasePtr = &phases()[referencePhaseName_];
         volScalarField& referenceAlpha = *referencePhasePtr;
 
-        referenceAlpha = 1;
+        referenceAlpha = scalar(1);
 
         forAll(phaseModels_, phasei)
         {

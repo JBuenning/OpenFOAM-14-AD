@@ -104,7 +104,7 @@ void Foam::solvers::shockFluid::fluxPredictor()
     (
         "a_pos",
         fluxScheme == "Tadmor"
-          ? surfaceScalarField::New("a_pos", mesh, 0.5)
+          ? surfaceScalarField::New("a_pos", mesh, dimensionedScalar(dimless, 0.5))
           : ap/(ap - am)
     );
 

@@ -138,7 +138,7 @@ int main(int argc, char *argv[])
         tmp<volScalarField> tnut = turbulence->nut();
         volScalarField& nut = const_cast<volScalarField&>(tnut());
         volScalarField S(mag(dev(symm(fvc::grad(U)))));
-        nut = (1 - mask)*nut + mask*sqr(kappa*min(y, ybl))*sqrt(2.0)*S;
+        nut = (1 - mask)*nut + mask*sqr(kappa*min(y, ybl))*sqrt(scalar(2))*S;
 
         // Do not correct BC - wall functions will 'undo' manipulation above
         // by using nut from turbulence model

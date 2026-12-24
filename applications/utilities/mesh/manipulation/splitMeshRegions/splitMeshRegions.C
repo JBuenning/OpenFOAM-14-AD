@@ -1010,7 +1010,7 @@ void matchRegions
         cellZoneCellInZone = true;
 
         const label minOverlapNCells =
-            max(1, label(minOverlapFraction*cellZoneNCells[cellZonei]));
+            max(1, label(passiveValue(minOverlapFraction*cellZoneNCells[cellZonei])));
 
         // Per region the number of cells in the zone
         labelList nCellsInZone(nRegions, 0);

@@ -15,7 +15,7 @@ int USERD_get_sol_times
 
     for (label n=0; n<Num_time_steps;n++)
     {
-        solution_times[n] = timeDirs[n+1].value();
+        solution_times[n] = passiveValue(timeDirs[n+1].value());
     }
 
     if (timeDirs[1].value() < 0)
@@ -27,7 +27,7 @@ int USERD_get_sol_times
         }
         for (label n=0; n<Num_time_steps;n++)
         {
-            solution_times[n] += addCAD;
+            solution_times[n] += passiveValue(addCAD);
 
             Info<< "Time[" << n << "] = " << timeDirs[n+1].value()
                 << " was corrected to " << solution_times[n]  << endl;

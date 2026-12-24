@@ -44,7 +44,7 @@ if (which_type == Z_TRI03)
         label nPoints = bMesh[patchi][facei].size();
         if (nPoints == 3)
         {
-            var_array[counter++] = sfb[facei];
+            var_array[counter++] = passiveValue(sfb[facei]);
         }
     }
 }
@@ -57,7 +57,7 @@ if (which_type == Z_QUA04)
         label nPoints = bMesh[patchi][facei].size();
         if (nPoints == 4)
         {
-            var_array[counter++] = sfb[facei];
+            var_array[counter++] = passiveValue(sfb[facei]);
         }
     }
 }
@@ -70,7 +70,7 @@ if (which_type == Z_NSIDED)
         label nPoints = bMesh[patchi][facei].size();
         if (nPoints != 3 && nPoints != 4)
         {
-            var_array[counter++] = sfb[facei];
+            var_array[counter++] = passiveValue(sfb[facei]);
         }
     }
 }

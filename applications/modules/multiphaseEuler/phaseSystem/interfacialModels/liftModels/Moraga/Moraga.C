@@ -84,11 +84,11 @@ Foam::tmp<Foam::volScalarField> Foam::liftModels::Moraga::Cl() const
             << endl;
     }
 
-    Re.min(1200.0);
-    Re.max(18800.0);
+    Re.min(scalar(1200));
+    Re.max(scalar(18800));
 
-    sqrSr.min(0.0016);
-    sqrSr.max(0.04);
+    sqrSr.min(scalar(0.0016));
+    sqrSr.max(scalar(0.04));
 
     return 0.2*exp(- Re*sqrSr/3.6e5 - 0.12)*exp(Re*sqrSr/3.0e7);
 }

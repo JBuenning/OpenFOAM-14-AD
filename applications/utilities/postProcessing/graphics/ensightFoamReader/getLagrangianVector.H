@@ -26,15 +26,15 @@ if (nVar >= 0)
         {
             if (component == 0)
             {
-                var_array[n+1] = v[n].x();
+                var_array[n+1] = passiveValue(v[n].x());
             }
             else if (component == 1)
             {
-                var_array[n+1] = v[n].y();
+                var_array[n+1] = passiveValue(v[n].y());
             }
             else if (component == 2)
             {
-                var_array[n+1] = v[n].z();
+                var_array[n+1] = passiveValue(v[n].z());
             }
         }
     }

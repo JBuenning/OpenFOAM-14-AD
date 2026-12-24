@@ -83,7 +83,7 @@ Foam::dragModels::IshiiZuber::CdRe() const
     );
 
     volScalarField F((muc/muMix)*sqrt(1 - interface_.dispersed()));
-    F.max(1e-3);
+    F.max(scalar(1e-3));
 
     const volScalarField Ealpha((1 + 17.67*pow(F, 0.8571428))/(18.67*F));
 

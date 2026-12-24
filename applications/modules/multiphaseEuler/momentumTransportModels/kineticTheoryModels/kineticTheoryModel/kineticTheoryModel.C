@@ -509,8 +509,8 @@ void Foam::RASModels::kineticTheoryModel::correct()
         //     the laplacian has the wrong sign
         fvScalarMatrix ThetaEqn
         (
-            1.5*(fvm::ddt(alpha_, rho, Theta_) + fvm::div(alphaRhoPhi, Theta_))
-          - 0.5*fvm::Sp(fvc::ddt(alpha_, rho) + fvc::div(alphaRhoPhi), Theta_)
+            scalar(1.5)*(fvm::ddt(alpha_, rho, Theta_) + fvm::div(alphaRhoPhi, Theta_))
+          - scalar(0.5)*fvm::Sp(fvc::ddt(alpha_, rho) + fvc::div(alphaRhoPhi), Theta_)
           - fvm::laplacian(kappa_, Theta_, "laplacian(kappa,Theta)")
          ==
           - fvm::SuSp((PsCoeff*I) && gradU, Theta_)
@@ -580,8 +580,8 @@ void Foam::RASModels::kineticTheoryModel::correct()
         kappa_ = conductivityModel_->kappa(alpha, Theta_, gs0_, rho, da, e_);
     }
 
-    Theta_.max(0);
-    Theta_.min(100);
+    Theta_.max(scalar(0));
+    Theta_.min(scalar(100));
 
     {
         // particle viscosity (Table 3.2, p.47)

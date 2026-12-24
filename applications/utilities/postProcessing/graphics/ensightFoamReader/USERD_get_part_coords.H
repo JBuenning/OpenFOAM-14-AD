@@ -18,9 +18,9 @@ int USERD_get_part_coords
 
         for (label indx=0; indx<nPoints; indx++)
         {
-            coord_array[0][indx+1] = float(points[indx].x());
-            coord_array[1][indx+1] = float(points[indx].y());
-            coord_array[2][indx+1] = float(points[indx].z());
+            coord_array[0][indx+1] = float(passiveValue(points[indx].x()));
+            coord_array[1][indx+1] = float(passiveValue(points[indx].y()));
+            coord_array[2][indx+1] = float(passiveValue(points[indx].z()));
         }
     }
     else if (part_number < nPatches+2)
@@ -32,9 +32,9 @@ int USERD_get_part_coords
 
         for (label indx=0; indx<nPoints; indx++)
         {
-            coord_array[0][indx+1] = float(points[indx].x());
-            coord_array[1][indx+1] = float(points[indx].y());
-            coord_array[2][indx+1] = float(points[indx].z());
+            coord_array[0][indx+1] = float(passiveValue(points[indx].x()));
+            coord_array[1][indx+1] = float(passiveValue(points[indx].y()));
+            coord_array[2][indx+1] = float(passiveValue(points[indx].z()));
         }
 
     }
@@ -45,9 +45,9 @@ int USERD_get_part_coords
         forAllConstIter(lagrangian::Cloud<passiveParticle>, *sprayPtr, iter)
         {
             const point p = iter().position(*meshPtr);
-            coord_array[0][indx] = float(p.x());
-            coord_array[1][indx] = float(p.y());
-            coord_array[2][indx] = float(p.z());
+            coord_array[0][indx] = float(passiveValue(p.x()));
+            coord_array[1][indx] = float(passiveValue(p.y()));
+            coord_array[2][indx] = float(passiveValue(p.z()));
             indx++;
         }
 

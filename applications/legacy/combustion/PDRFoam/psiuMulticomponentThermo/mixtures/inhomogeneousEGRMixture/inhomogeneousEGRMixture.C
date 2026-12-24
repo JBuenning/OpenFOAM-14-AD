@@ -161,7 +161,7 @@ void Foam::inhomogeneousEGRMixture<ThermoType>::reset
     {
         egr.oldTimeRef(i) += (ft.oldTime(i) - fu.oldTime(i))*(1 + stoicRatio_);
         ft.oldTimeRef(i) = fu.oldTime(i);
-        b.oldTimeRef(i) = 1;
+        b.oldTimeRef(i) = scalar(1);
     }
 }
 

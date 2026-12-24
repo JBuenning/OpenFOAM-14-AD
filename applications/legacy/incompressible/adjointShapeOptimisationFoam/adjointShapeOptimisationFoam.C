@@ -80,7 +80,7 @@ inline void zeroCells
 {
     forAll(cells, i)
     {
-        vf[cells[i]] = Zero;
+        vf[cells[i]] = Type(Zero);
     }
 }
 

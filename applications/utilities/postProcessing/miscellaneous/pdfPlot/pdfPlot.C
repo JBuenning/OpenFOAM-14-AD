@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
     for (label i=1; i<=nSamples; i++)
     {
         scalar ps = p->sample();
-        label n = label((ps - xMin)*nIntervals/(xMax - xMin));
+        label n = label(passiveValue((ps - xMin)*nIntervals/(xMax - xMin)));
         samples[n]++;
 
         if (writeData)

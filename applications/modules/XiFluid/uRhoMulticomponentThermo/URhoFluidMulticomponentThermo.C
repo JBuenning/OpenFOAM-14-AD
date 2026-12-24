@@ -82,7 +82,7 @@ void Foam::URhoFluidMulticomponentThermo<BaseThermo>::reset
 
     for (label i=0; i<=b.nOldTimes(); i++)
     {
-        b.oldTimeRef(i) = 1.0;
+        b.oldTimeRef(i) = scalar(1);
     }
 
     for (label i=0; i<=c.nOldTimes(); i++)

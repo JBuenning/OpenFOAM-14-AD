@@ -533,7 +533,7 @@ void Foam::fv::wallCondensation::addSup
         tmp<volScalarField::Internal> tmDot = this->mDot();
         tmp<volScalarField::Internal> tmDotDy = this->mDotDy();
 
-        eqn += s*(tmDot() + correction(fvm::Sp(tmDotDy, eqn.psi())));
+        eqn += scalar(s)*(tmDot() + correction(fvm::Sp(tmDotDy, eqn.psi())));
 
         return;
     }

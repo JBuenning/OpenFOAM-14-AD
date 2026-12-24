@@ -178,7 +178,7 @@ elementType           ^{space}"TYPE"{cspace}
             >> c >> unknown
             >> c >> indexValue;
 
-        label patchi = label(indexValue);
+        label patchi = label(passiveValue(indexValue));
 
         if (patchi > slPatchCells.size())
         {

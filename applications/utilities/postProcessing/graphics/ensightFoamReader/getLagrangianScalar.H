@@ -23,7 +23,7 @@ if (nVar >= 0)
     {
         forAll(s, n)
         {
-            var_array[n+1] = s[n];
+            var_array[n+1] = passiveValue(s[n]);
         }
     }
 }

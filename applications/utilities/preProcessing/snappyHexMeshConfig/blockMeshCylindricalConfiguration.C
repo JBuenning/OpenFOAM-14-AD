@@ -72,7 +72,7 @@ void Foam::blockMeshCylindricalConfiguration::calcBlockMeshDict
         (
             boxCells,
             radialCells,
-            2.0*radialCells*bb_.span().z()/bb_.span().x()
+            label(passiveValue(2.0*radialCells*bb_.span().z()/bb_.span().x()))
         );
     }
 

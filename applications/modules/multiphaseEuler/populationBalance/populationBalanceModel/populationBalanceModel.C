@@ -1279,7 +1279,8 @@ Foam::dimensionedScalar Foam::populationBalanceModel::etaV
     // expression are those calculated above.
     const Pair<dimensionedScalar> etaVCoeffs0 = this->etaVCoeffs0(is.first());
     const Pair<dimensionedScalar> etaVCoeffs1 = this->etaVCoeffs1(is.second());
-    return
+    return scalar
+    (
         etaVCoeffs0.first().value()
        *(integralPDFs[1] - integralPDFs[0])
       + etaVCoeffs0.second().value()
@@ -1288,7 +1289,8 @@ Foam::dimensionedScalar Foam::populationBalanceModel::etaV
       + etaVCoeffs1.first().value()
        *(integralPDFs[3] - integralPDFs[2])
       + etaVCoeffs1.second().value()
-       *(integralPDFByVs[3] - integralPDFByVs[2]);
+       *(integralPDFByVs[3] - integralPDFByVs[2])
+    );
 }
 
 
@@ -1527,7 +1529,7 @@ void Foam::populationBalanceModel::solve()
 
         forAll(fs_, i)
         {
-            fs_[i].max(0);
+            fs_[i].max(scalar(0));
         }
 
         forAll(uniquePhases_, uniquePhasei)

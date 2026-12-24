@@ -104,7 +104,15 @@ int main(int argc, char *argv[])
     forAll(pts, ptI)
     {
         const point& pt = pts[ptI];
-        vertices.Add(::Vector(pt.x(), pt.y(), pt.z()));
+        vertices.Add
+        (
+            ::Vector
+            (
+                passiveValue(pt.x()),
+                passiveValue(pt.y()),
+                passiveValue(pt.z())
+            )
+        );
     }
     forAll(surf, facei)
     {
@@ -141,7 +149,7 @@ int main(int argc, char *argv[])
     }
 
     // Only get triangles with non-collapsed edges.
-    int render_num = int(reduction * surf.nPoints());
+    int render_num = int(passiveValue(reduction * surf.nPoints()));
 
     Info<< "Reducing to " << render_num << " vertices" << endl << endl;
 

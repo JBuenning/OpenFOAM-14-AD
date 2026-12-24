@@ -124,7 +124,7 @@ int main(int argc, char *argv[])
         (
             1.0, 0.0, 0.0,
             0.0, 1.0, 0.0,
-            0.0, -::sin(a), ::cos(a)
+            0.0, -sin(a), cos(a)
         );
 
     forAll(points, i)

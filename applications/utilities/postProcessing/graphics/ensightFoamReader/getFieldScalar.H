@@ -47,7 +47,7 @@ if (which_type == Z_HEX08)
 
         if (cellModel == hex) // || (cellModel == wedge))
         {
-            var_array[counter++] = scalarField[celli];
+            var_array[counter++] = passiveValue(scalarField[celli]);
         }
     }
 }
@@ -65,7 +65,7 @@ if (which_type == Z_PEN06)
 
         if (cellModel == prism)
         {
-            var_array[counter++] = scalarField[n];
+            var_array[counter++] = passiveValue(scalarField[n]);
         }
     }
 }
@@ -83,7 +83,7 @@ if (which_type == Z_PYR05)
 
         if (cellModel == pyr)
         {
-            var_array[counter++] = scalarField[n];
+            var_array[counter++] = passiveValue(scalarField[n]);
         }
     }
 }
@@ -101,7 +101,7 @@ if (which_type == Z_TET04)
 
         if (cellModel == tet)
         {
-            var_array[counter++] = scalarField[n];
+            var_array[counter++] = passiveValue(scalarField[n]);
         }
     }
 }
@@ -128,12 +128,12 @@ if (which_type == Z_NFACED)
             {}
             else
             {
-                var_array[counter++] = scalarField[n];
+                var_array[counter++] = passiveValue(scalarField[n]);
             }
         }
         else
         {
-            var_array[counter++] = scalarField[n];
+            var_array[counter++] = passiveValue(scalarField[n]);
         }
     }
 

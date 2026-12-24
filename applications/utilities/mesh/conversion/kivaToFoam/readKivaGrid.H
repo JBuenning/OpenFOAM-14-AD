@@ -36,7 +36,7 @@ for (label i=0; i<nPoints; i++)
     // Convert from KIVA cgs units to SI
     points[i] *= 0.01;
 
-    fv[i] = label(ffv);
+    fv[i] = label(passiveValue(ffv));
 }
 
 labelList i1tab(nPoints), i3tab(nPoints), i8tab(nPoints), idreg(nPoints),
@@ -58,10 +58,10 @@ for (label i=0; i<nPoints; i++)
     i8tab[i] = i8 - 1;
 
     // Convert scalar indices into hexLabels
-    f[i] = label(ff);
-    bcl[i] = label(fbcl);
-    bcf[i] = label(fbcf);
-    bcb[i] = label(fbcb);
+    f[i] = label(passiveValue(ff));
+    bcl[i] = label(passiveValue(fbcl));
+    bcf[i] = label(passiveValue(fbcf));
+    bcb[i] = label(passiveValue(fbcb));
 }
 
 

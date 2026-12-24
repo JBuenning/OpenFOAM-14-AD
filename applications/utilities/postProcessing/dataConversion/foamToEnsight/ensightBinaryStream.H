@@ -109,7 +109,7 @@ public:
 
                 forAll(sf, i)
                 {
-                    temp[i] = float(sf[i]);
+                    temp[i] = float(passiveValue(sf[i]));
                 }
 
                 str_().write

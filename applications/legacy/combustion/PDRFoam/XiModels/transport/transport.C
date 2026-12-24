@@ -127,7 +127,7 @@ void Foam::XiModels::transport::correct
 
     // Correct boundedness of Xi
     // ~~~~~~~~~~~~~~~~~~~~~~~~~
-    Xi_.max(1.0);
+    Xi_.max(scalar(1));
     Xi_ = min(Xi_, 2.0*XiEq);
 }
 

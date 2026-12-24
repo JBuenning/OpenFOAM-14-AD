@@ -147,7 +147,7 @@ void Foam::DSMCCloud<ParcelType>::initialise
                 scalar particlesRequired = numberDensity*tetVolume;
 
                 // Only integer numbers of particles can be inserted
-                label nParticlesToInsert = label(particlesRequired);
+                label nParticlesToInsert = label(passiveValue(particlesRequired));
 
                 // Add another particle with a probability proportional to the
                 // remainder of taking the integer part of particlesRequired
@@ -283,7 +283,7 @@ void Foam::DSMCCloud<ParcelType>::collisions()
               + 0.5*nC*(nC - 1)*nParticle_*sigmaTcRMax*deltaT
                /mesh_.cellVolumes()[celli];
 
-            label nCandidates(selectedPairs);
+            label nCandidates(passiveValue(selectedPairs));
             collisionSelectionRemainder_[celli] = selectedPairs - nCandidates;
             collisionCandidates += nCandidates;
 

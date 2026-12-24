@@ -924,7 +924,7 @@ void Foam::phaseSystem::solve
     {
         forAll(solvePhases, solvePhasei)
         {
-            solvePhases[solvePhasei].alphaPhiRef() /= nAlphaSubCycles;
+            solvePhases[solvePhasei].alphaPhiRef() /= scalar(nAlphaSubCycles);
         }
     }
 
@@ -939,7 +939,7 @@ void Foam::phaseSystem::solve
         if (alphaControls.clip)
         {
             // Clip the phase-fractions between 0 and alphaMax
-            alpha.maxMin(0, phase.alphaMax());
+            alpha.maxMin(scalar(0), phase.alphaMax());
 
             if (stationaryPhases().size())
             {

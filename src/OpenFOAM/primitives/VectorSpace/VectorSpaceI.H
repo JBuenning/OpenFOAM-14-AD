@@ -55,7 +55,12 @@ inline VectorSpace<Form, Cmpt, Ncmpts>::VectorSpace
     const VectorSpace<Form2, Cmpt2, Ncmpts>& vs
 )
 {
-    VectorSpaceOps<Ncmpts,0>::eqOp(*this, vs, eqOp<Cmpt>());
+    // Component-wise conversion; scalarCast converts active scalars to
+    // integer components (e.g. Vector<label>) via their passive value
+    for (direction i=0; i<Ncmpts; ++i)
+    {
+        v_[i] = scalarCast<Cmpt>(vs[i]);
+    }
 }
 
 

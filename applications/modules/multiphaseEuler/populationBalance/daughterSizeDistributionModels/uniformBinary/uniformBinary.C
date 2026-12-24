@@ -86,7 +86,7 @@ Foam::populationBalance::daughterSizeDistributionModels::uniformBinary::calcNik
     {
         if (k == 0)
         {
-            return 1;
+            return dimensionedScalar(dimless, 1);
         }
 
         return (popBal.v(i+1) - xi)/(xk - x0);

@@ -93,7 +93,7 @@ void Foam::XiModel::reset()
 {
     for (label i=0; i<=Xi_.nOldTimes(); i++)
     {
-        Xi_.oldTimeRef(i) = 1;
+        Xi_.oldTimeRef(i) = scalar(1);
     }
 }
 

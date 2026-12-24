@@ -102,7 +102,7 @@ void ensightCloudField
 
             if (mag(v) < 1.0e-90)
             {
-                v = Zero;
+                v = Type(Zero);
             }
 
             for (direction cmpt=0; cmpt<pTraits<Type>::nComponents; cmpt++)

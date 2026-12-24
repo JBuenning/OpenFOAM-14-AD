@@ -818,7 +818,7 @@ Foam::fv::wallBoiling::d() const
         const labelUList& faceCells = mesh().boundary()[patchi].faceCells();
         forAll(faceCells, i)
         {
-            if (mask[faceCells[i]]) continue;
+            if (mask[faceCells[i]] != 0) continue;
 
             d[faceCells[i]] += mDot.dDeparture_[i]*mDot[i]/mDot_[faceCells[i]];
         }

@@ -43,7 +43,7 @@ namespace Foam
 void Foam::multiphaseVoFMixture::calcAlphas()
 {
     scalar level = 0.0;
-    alphas_ == 0.0;
+    alphas_ == scalar(0);
 
     forAll(phases_, phasei)
     {
