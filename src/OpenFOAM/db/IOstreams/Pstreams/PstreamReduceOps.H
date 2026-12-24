@@ -88,7 +88,7 @@ void reduce
 
 // Reduce using either linear or tree communication schedule
 template<class T, class BinaryOp>
-T returnReduce
+evalType<T> returnReduce
 (
     const T& Value,
     const BinaryOp& bop,
@@ -96,7 +96,7 @@ T returnReduce
     const label comm = UPstream::worldComm
 )
 {
-    T WorkValue(Value);
+    evalType<T> WorkValue(Value);
 
     if (UPstream::nProcs(comm) < UPstream::nProcsSimpleSum)
     {

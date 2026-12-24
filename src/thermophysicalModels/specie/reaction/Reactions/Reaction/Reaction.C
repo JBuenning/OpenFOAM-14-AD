@@ -261,7 +261,7 @@ Foam::dimensionSet Foam::Reaction<ThermoType>::kfDims() const
     scalar order = 0;
     forAll(lhs(), i)
     {
-        order += lhs()[i].exponent;
+        order += scalar(lhs()[i].exponent);
     }
     return pow(dimMoles/dimVolume, 1 - order)/dimTime;
 }
@@ -273,7 +273,7 @@ Foam::dimensionSet Foam::Reaction<ThermoType>::krDims() const
     scalar order = 0;
     forAll(rhs(), i)
     {
-        order += rhs()[i].exponent;
+        order += scalar(rhs()[i].exponent);
     }
     return pow(dimMoles/dimVolume, 1 - order)/dimTime;
 }
@@ -296,14 +296,14 @@ void Foam::Reaction<ThermoType>::C
     {
         const label si = lhs()[i].index;
         const specieExponent& el = lhs()[i].exponent;
-        Cf *= c[si] >= small || el >= 1 ? pow(max(c[si], 0), el) : 0;
+        Cf *= c[si] >= small || scalar(el) >= 1 ? pow(max(c[si], 0), el) : 0;
     }
 
     forAll(rhs(), i)
     {
         const label si = rhs()[i].index;
         const specieExponent& er = rhs()[i].exponent;
-        Cr *= c[si] >= small || er >= 1 ? pow(max(c[si], 0), er) : 0;
+        Cr *= c[si] >= small || scalar(er) >= 1 ? pow(max(c[si], 0), er) : 0;
     }
 }
 
@@ -424,14 +424,14 @@ void Foam::Reaction<ThermoType>::ddNdtByVdcTp
                 if (i == j)
                 {
                     dCfdcj *=
-                        c[si] >= small || el >= 1
-                      ? el*pow(max(c[si], 0), el - specieExponent(label(1)))
+                        c[si] >= small || scalar(el) >= 1
+                      ? scalar(scalar(el)*pow(max(c[si], 0), el - specieExponent(label(1))))
                       : 0;
                 }
                 else
                 {
                     dCfdcj *=
-                        c[si] >= small || el >= 1
+                        c[si] >= small || scalar(el) >= 1
                       ? pow(max(c[si], 0), el)
                       : 0;
                 }
@@ -463,14 +463,14 @@ void Foam::Reaction<ThermoType>::ddNdtByVdcTp
                 if (i == j)
                 {
                     dCrcj *=
-                        c[si] >= small || er >= 1
-                      ? er*pow(max(c[si], 0), er - specieExponent(label(1)))
+                        c[si] >= small || scalar(er) >= 1
+                      ? scalar(scalar(er)*pow(max(c[si], 0), er - specieExponent(label(1))))
                       : 0;
                 }
                 else
                 {
                     dCrcj *=
-                        c[si] >= small || er >= 1
+                        c[si] >= small || scalar(er) >= 1
                       ? pow(max(c[si], 0), er)
                       : 0;
                 }

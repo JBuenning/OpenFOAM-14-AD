@@ -287,7 +287,7 @@ bool Foam::meshRefinement::isCollapsedFace
 ) const
 {
     // Severe nonorthogonality threshold
-    const scalar severeNonorthogonalityThreshold = ::cos(maxNonOrtho);
+    const scalar severeNonorthogonalityThreshold = cos(maxNonOrtho);
 
     const vector s = mesh_.faces()[facei].area(points);
     const scalar magS = mag(s);

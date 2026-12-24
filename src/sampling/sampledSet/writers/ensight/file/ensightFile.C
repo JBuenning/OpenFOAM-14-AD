@@ -236,7 +236,7 @@ Foam::Ostream& Foam::ensightFile::write
 
 Foam::Ostream& Foam::ensightFile::write(const scalar value)
 {
-    float fvalue(value);
+    float fvalue(passiveValue(value));
 
     if (format() == IOstream::BINARY)
     {

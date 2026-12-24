@@ -100,7 +100,7 @@ inline Foam::scalar Foam::SRIFallOffFunction::ddPr
     static const scalar logTen = log(scalar(10));
 
     const scalar logPr = log10(max(Pr, small));
-    const scalar dlogPrdPr = Pr >= small ? 1/(logTen*Pr) : 0;
+    const scalar dlogPrdPr = Pr >= small ? scalar(1/(logTen*Pr)) : 0;
 
     const scalar X = 1/(1 + sqr(logPr));
     const scalar dXdPr = -sqr(X)*2*logPr*dlogPrdPr;

@@ -345,6 +345,19 @@ AD_BINARY_FUNCTION(atan2)
 #undef AD_BINARY_FUNCTION
 
 
+//- Non-deduced function parameter type (std::type_identity_t in C++20), e.g.
+//  so that a null value -great or 0 does not take part in the deduction of
+//  an active T from a list
+template<class T>
+struct nonDeducedType
+{
+    typedef T type;
+};
+
+template<class T>
+using nonDeduced = typename nonDeducedType<T>::type;
+
+
 // Binary functions of a non-scalar argument (e.g. a field or a dimensioned
 // scalar) and a CoDiPack expression, e.g. max(field, 1 - x). The expression
 // does not deduce to scalar, so it is evaluated to an adScalar and the call is
@@ -357,6 +370,12 @@ using isAdNonActiveExpression = std::integral_constant
     bool,
     isAdExpression<T>::value && !std::is_same<T, adScalar>::value
 >;
+
+//- Type to store the result of an expression of type T: scalar for CoDiPack
+//  expressions, T otherwise
+template<class T>
+using evalType =
+    std::conditional_t<isAdNonActiveExpression<T>::value, adScalar, T>;
 
 template<class T>
 using isAdNonScalar = std::integral_constant
@@ -465,6 +484,18 @@ namespace Foam
 //  operators of VectorSpace etc. (EnableRank0).
 template<template<typename> class Operation, class... Args>
 class pTraits<codi::ComputeExpression<doubleScalar, Operation, Args...>>
+:
+    public pTraits<Scalar>
+{
+public:
+
+    using pTraits<Scalar>::pTraits;
+};
+
+
+// Expressions may also be deduced as their CoDiPack base class
+template<class Impl>
+class pTraits<codi::ExpressionInterface<doubleScalar, Impl>>
 :
     public pTraits<Scalar>
 {

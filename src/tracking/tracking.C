@@ -503,7 +503,7 @@ Foam::Tuple2<Foam::label, Foam::scalar> Foam::tracking::toStationaryTri
 
     #undef debugIndent
 
-    return Tuple2<label, scalar>(iH, iH != -1 ? 1 - muH*detA : 0);
+    return Tuple2<label, scalar>(iH, iH != -1 ? scalar(1 - muH*detA) : 0);
 }
 
 
@@ -710,7 +710,7 @@ Foam::Tuple2<Foam::label, Foam::scalar> Foam::tracking::toStationaryTri
 
     #undef debugIndent
 
-    return Tuple2<label, scalar>(iH, iH != -1 ? 1 - muH*detA : 0);
+    return Tuple2<label, scalar>(iH, iH != -1 ? scalar(1 - muH*detA) : 0);
 }
 
 
@@ -947,7 +947,7 @@ Foam::Tuple2<Foam::label, Foam::scalar> Foam::tracking::toMovingTri
 
     #undef debugIndent
 
-    return Tuple2<label, scalar>(iH, iH != -1 ? 1 - muH*detA[0] : 0);
+    return Tuple2<label, scalar>(iH, iH != -1 ? scalar(1 - muH*detA[0]) : 0);
 }
 
 

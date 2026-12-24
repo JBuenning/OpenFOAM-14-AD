@@ -214,7 +214,7 @@ Foam::functionObjects::regionSizeDistribution::divide
         }
         else
         {
-            result[i] = Zero;
+            result[i] = Type(Zero);
         }
     }
 
@@ -699,7 +699,7 @@ bool Foam::functionObjects::regionSizeDistribution::write()
         labelList indices(sortedDiameters.size());
         forAll(sortedDiameters, i)
         {
-            indices[i] = (sortedDiameters[i]-minDiam_)/delta;
+            indices[i] = passiveValue((sortedDiameters[i]-minDiam_)/delta);
         }
 
         // Calculate the counts per diameter bin

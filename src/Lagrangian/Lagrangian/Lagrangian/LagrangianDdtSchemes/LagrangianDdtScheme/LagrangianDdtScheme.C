@@ -81,7 +81,7 @@ Foam::Lagrangian::ddtScheme<Type>::Lagrangianmddt
 {
     tmp<LagrangianEqn<Type>> tEqn(new LagrangianEqn<Type>(psi));
 
-    tEqn.ref().deltaTSp += 1;
+    tEqn.ref().deltaTSp += scalar(1);
     tEqn.ref().deltaTSu -= psi.oldTime();
 
     return tEqn;

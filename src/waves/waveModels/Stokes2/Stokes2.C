@@ -46,7 +46,7 @@ Foam::scalar Foam::waveModels::Stokes2::celerity(const AiryCoeffs& coeffs)
     const scalar kd = min(max(coeffs.k()*coeffs.depth, - kdGreat), kdGreat);
     const scalar ka = coeffs.k()*coeffs.amplitude;
 
-    const scalar S = coeffs.deep() ? 0 : 1/cosh(2*kd);
+    const scalar S = coeffs.deep() ? 0 : scalar(1/cosh(2*kd));
 
     const scalar C0 = coeffs.celerity();
     const scalar C2ByC0 = (2 + 7*sqr(S))/4/sqr(1 - S);
@@ -127,7 +127,7 @@ Foam::tmp<Foam::vector2DField> Foam::waveModels::Stokes2::velocity
     const scalar kd = min(max(coeffs.k()*depth(), - kdGreat), kdGreat);
     const scalar ka = coeffs.k()*amplitude(t);
 
-    const scalar A22ByA11 = coeffs.deep() ? 0 : 0.375/pow3(sinh(kd));
+    const scalar A22ByA11 = coeffs.deep() ? 0 : scalar(0.375/pow3(sinh(kd)));
 
     if (debug)
     {

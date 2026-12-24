@@ -82,7 +82,7 @@ SpalartAllmaras<BasicMomentumTransportModel>::Stilda
     const volScalarField::Internal Omega
     (
         typedName("Omega"),
-        ::sqrt(2.0)*mag(skew(fvc::grad(this->U_)().v()))
+        sqrt(2.0)*mag(skew(fvc::grad(this->U_)().v()))
     );
 
     return volScalarField::Internal::New

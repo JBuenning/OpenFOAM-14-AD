@@ -118,7 +118,7 @@ public:
                 const polyMesh&,
                 List<T>&,
                 const CombineOp& cop,
-                const T& nullValue,
+                const nonDeduced<T>& nullValue,
                 const TransformOp& top
             );
 
@@ -130,7 +130,7 @@ public:
                 const labelList& meshPoints,
                 List<T>&,
                 const CombineOp& cop,
-                const T& nullValue,
+                const nonDeduced<T>& nullValue,
                 const TransformOp& top
             );
 
@@ -141,7 +141,7 @@ public:
                 const polyMesh&,
                 List<T>&,
                 const CombineOp& cop,
-                const T& nullValue,
+                const nonDeduced<T>& nullValue,
                 const TransformOp& top
             );
 
@@ -153,7 +153,7 @@ public:
                 const labelList& meshEdges,
                 List<T>&,
                 const CombineOp& cop,
-                const T& nullValue,
+                const nonDeduced<T>& nullValue,
                 const TransformOp& top
             );
 
@@ -178,7 +178,7 @@ public:
                 const polyMesh& mesh,
                 List<T>& l,
                 const CombineOp& cop,
-                const T& nullValue
+                const nonDeduced<T>& nullValue
             )
             {
                 syncPointList
@@ -219,7 +219,7 @@ public:
                 const labelList& meshPoints,
                 List<T>& l,
                 const CombineOp& cop,
-                const T& nullValue
+                const nonDeduced<T>& nullValue
             )
             {
                 syncPointList
@@ -265,7 +265,7 @@ public:
                 const polyMesh& mesh,
                 List<T>& l,
                 const CombineOp& cop,
-                const T& nullValue
+                const nonDeduced<T>& nullValue
             )
             {
                 syncEdgeList
@@ -306,7 +306,7 @@ public:
                 const labelList& meshEdges,
                 List<T>& l,
                 const CombineOp& cop,
-                const T& nullValue
+                const nonDeduced<T>& nullValue
             )
             {
                 syncEdgeList

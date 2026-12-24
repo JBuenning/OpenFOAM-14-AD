@@ -108,6 +108,21 @@ inline enableIfScalar<Type> operator/
 }
 
 dimensionedScalar pow(const dimensionedScalar&, const dimensionedScalar&);
+
+//- Power with a plain number, an active scalar or an expression as exponent
+//  (these are not converted implicitly to dimensionedScalar)
+template
+<
+    class T,
+    class = std::enable_if_t
+    <
+        std::is_arithmetic<T>::value || isAdExpression<T>::value
+    >
+>
+inline dimensionedScalar pow(const dimensionedScalar& ds, const T& p)
+{
+    return pow(ds, dimensionedScalar(scalar(p)));
+}
 dimensionedScalar pow3(const dimensionedScalar&);
 dimensionedScalar pow4(const dimensionedScalar&);
 dimensionedScalar pow5(const dimensionedScalar&);

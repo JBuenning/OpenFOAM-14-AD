@@ -94,7 +94,7 @@ struct OpScaled
     template<class Type>
     inline auto operator()(const Type& x) const
     {
-        return s_*x;
+        return eval(s_*x);
     }
 };
 
@@ -111,7 +111,7 @@ struct OpPreInner
     template<class Type>
     inline auto operator()(const Type& x) const
     {
-        return v_ & x;
+        return eval(v_ & x);
     }
 };
 
@@ -136,7 +136,7 @@ struct OpIndirectAverage
             nResult += xs[is_[i]];
         }
 
-        return nResult/is_.size();
+        return typename Container::value_type(nResult/is_.size());
     }
 };
 
@@ -157,7 +157,7 @@ struct OpIterableAverage
             nResult += *iter;
         }
 
-        return nResult/n;
+        return typename Container::value_type(nResult/n);
     }
 };
 
@@ -263,7 +263,7 @@ struct BinaryOpAdd
     template<class Type>
     inline auto operator()(const Type& a, const Type& b) const
     {
-        return a + b;
+        return eval(a + b);
     }
 };
 

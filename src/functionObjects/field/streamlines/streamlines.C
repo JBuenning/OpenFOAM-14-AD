@@ -113,7 +113,7 @@ bool Foam::functionObjects::streamlines::read(const dictionary& dict)
     }
     if (subCycling)
     {
-        nSubCycle_ = max(dict.lookup<scalar>("nSubCycle"), 1);
+        nSubCycle_ = max(dict.lookup<label>("nSubCycle"), 1);
         trackLength_ = vGreat;
         Info<< indent << "automatic track length specified through"
             << " number of sub cycles : " << nSubCycle_ << endl;

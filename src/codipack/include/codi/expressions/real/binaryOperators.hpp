@@ -227,8 +227,9 @@ namespace codi {
   using std::frexp;
   using std::hypot;
   using std::ldexp;
-  using std::max;
-  using std::min;
+  // OpenFOAM-14-AD patch: std::max and std::min are not re-exported. Through
+  // argument-dependent lookup on codi types they would otherwise compete with
+  // Foam::max/min for containers of active types (e.g. tmp<volScalarField>).
   using std::pow;
   using std::remainder;
   using std::trunc;
@@ -610,6 +611,7 @@ namespace codi {
       /// \copydoc codi::BinaryJacobianOperation::primal()
       template<typename ArgA, typename ArgB>
       static CODI_INLINE Real primal(ArgA const& argA, ArgB const& argB) {
+        using std::max;  // OpenFOAM-14-AD patch, see above
         return max(argA, argB);
       }
 
@@ -671,6 +673,7 @@ namespace codi {
       /// \copydoc codi::BinaryJacobianOperation::primal()
       template<typename ArgA, typename ArgB>
       static CODI_INLINE Real primal(ArgA const& argA, ArgB const& argB) {
+        using std::min;  // OpenFOAM-14-AD patch, see above
         return min(argA, argB);
       }
 

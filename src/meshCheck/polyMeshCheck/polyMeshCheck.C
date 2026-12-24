@@ -305,7 +305,7 @@ bool Foam::meshCheck::checkFaceOrthogonality
     const scalarField& ortho = tortho.ref();
 
     // Severe nonorthogonality threshold
-    const scalar severeNonorthogonalityThreshold = ::cos(nonOrthThreshold);
+    const scalar severeNonorthogonalityThreshold = cos(nonOrthThreshold);
 
 
     scalar minDDotS = great;
@@ -364,9 +364,9 @@ bool Foam::meshCheck::checkFaceOrthogonality
             if (report)
             {
                 Info<< "    Mesh non-orthogonality Max: "
-                    << radToDeg(::acos(min(1.0, max(-1.0, minDDotS))))
+                    << radToDeg(acos(min(1.0, max(-1.0, minDDotS))))
                     << " average: "
-                    << radToDeg(::acos(min(1.0, max(-1.0, sumDDotS/nSummed))))
+                    << radToDeg(acos(min(1.0, max(-1.0, sumDDotS/nSummed))))
                     << endl;
             }
         }

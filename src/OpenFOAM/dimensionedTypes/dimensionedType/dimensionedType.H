@@ -118,6 +118,41 @@ public:
         //  with a name obtained from the value
         dimensioned(const Type&);
 
+        //- Construct dimensionless from a plain number. Explicit: an implicit
+        //  conversion would compete with the scalar overloads of the field
+        //  operators (e.g. 1 - field), which for an active scalar also need a
+        //  user-defined conversion.
+        template
+        <
+            class T,
+            class = std::enable_if_t
+            <
+                std::is_arithmetic<T>::value
+             && std::is_constructible<Type, T>::value
+            >
+        >
+        explicit dimensioned(const T t)
+        :
+            dimensioned(Type(t))
+        {}
+
+        //- Construct given name, dimensions and a plain number, e.g.
+        //  dimensionedScalar("a", dimless, 1). For an active Type a number
+        //  needs a user conversion, which would make the call ambiguous.
+        template
+        <
+            class T,
+            class = std::enable_if_t
+            <
+                std::is_arithmetic<T>::value
+             && std::is_constructible<Type, T>::value
+            >
+        >
+        dimensioned(const word& name, const dimensionSet& dims, const T t)
+        :
+            dimensioned(name, dims, Type(t))
+        {}
+
         //- Construct given name and dimensions with zero value
         //  (Zero cannot be converted implicitly to an active scalar)
         dimensioned(const word&, const dimensionSet&, const Foam::zero);
@@ -321,18 +356,33 @@ dimensioned<Type> operator/
     const dimensioned<scalar>&
 );
 
-// Products and quotients with a plain scalar. These are needed because a
-// literal or a scalar expression cannot be converted implicitly to a
-// dimensioned<scalar> via an active scalar (two user-defined conversions).
+// Products and quotients with a plain number, an active scalar or a scalar
+// expression. The number type is deduced, so these are exact matches and
+// preferred over the dimensioned<scalar> versions (which need a conversion).
 
-template<class Type>
-dimensioned<Type> operator*(const scalar, const dimensioned<Type>&);
+template<class S>
+using enableIfScalarArg = std::enable_if_t
+<
+    std::is_arithmetic<S>::value || isAdExpression<S>::value
+>;
 
-template<class Type>
-dimensioned<Type> operator*(const dimensioned<Type>&, const scalar);
+template<class S, class Type, class = enableIfScalarArg<S>>
+inline dimensioned<Type> operator*(const S& s, const dimensioned<Type>& dt)
+{
+    return dimensioned<scalar>(scalar(s))*dt;
+}
 
-template<class Type>
-dimensioned<Type> operator/(const dimensioned<Type>&, const scalar);
+template<class Type, class S, class = enableIfScalarArg<S>>
+inline dimensioned<Type> operator*(const dimensioned<Type>& dt, const S& s)
+{
+    return dimensioned<scalar>(scalar(s))*dt;
+}
+
+template<class Type, class S, class = enableIfScalarArg<S>>
+inline dimensioned<Type> operator/(const dimensioned<Type>& dt, const S& s)
+{
+    return dt/dimensioned<scalar>(scalar(s));
+}
 
 
 #define PRODUCT_OPERATOR(product, op, opFunc)                                  \

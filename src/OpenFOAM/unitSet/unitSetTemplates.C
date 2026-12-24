@@ -30,9 +30,9 @@ License
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
 template<class T>
-T Foam::unitSet::toStandard(const T& t) const
+Foam::evalType<T> Foam::unitSet::toStandard(const T& t) const
 {
-    return standard() ? t : t*multiplier_;
+    return standard() ? evalType<T>(t) : evalType<T>(t*multiplier_);
 }
 
 
@@ -47,9 +47,9 @@ void Foam::unitSet::makeStandard(T& t) const
 
 
 template<class T>
-T Foam::unitSet::toUser(const T& t) const
+Foam::evalType<T> Foam::unitSet::toUser(const T& t) const
 {
-    return standard() ? t : t/multiplier_;
+    return standard() ? evalType<T>(t) : evalType<T>(t/multiplier_);
 }
 
 

@@ -46,7 +46,7 @@ Foam::scalar Foam::waveModels::Stokes5::celerity(const AiryCoeffs& coeffs)
     const scalar kd = min(max(coeffs.k()*coeffs.depth, - kdGreat), kdGreat);
     const scalar ka = coeffs.k()*coeffs.amplitude;
 
-    const scalar S = coeffs.deep() ? 0 : 1/cosh(2*kd);
+    const scalar S = coeffs.deep() ? 0 : scalar(1/cosh(2*kd));
 
     const scalar C0 = coeffs.celerity();
     const scalar C4ByC0 =
@@ -102,7 +102,7 @@ Foam::tmp<Foam::scalarField> Foam::waveModels::Stokes5::elevation
     const scalar kd = min(max(coeffs.k()*depth(), - kdGreat), kdGreat);
     const scalar ka = coeffs.k()*amplitude(t);
 
-    const scalar S = coeffs.deep() ? 0 : 1/cosh(2*kd);
+    const scalar S = coeffs.deep() ? 0 : scalar(1/cosh(2*kd));
     const scalar T = coeffs.deep() ? 1 : tanh(kd);
 
     const scalar B31 =
@@ -171,8 +171,8 @@ Foam::tmp<Foam::vector2DField> Foam::waveModels::Stokes5::velocity
     const scalar kd = min(max(coeffs.k()*depth(), - kdGreat), kdGreat);
     const scalar ka = coeffs.k()*amplitude(t);
 
-    const scalar S = coeffs.deep() ? 0 : 1/cosh(2*kd);
-    const scalar SByA11 = coeffs.deep() ? 0 : S*sinh(kd);
+    const scalar S = coeffs.deep() ? 0 : scalar(1/cosh(2*kd));
+    const scalar SByA11 = coeffs.deep() ? 0 : scalar(S*sinh(kd));
 
     const scalar A31ByA11 =
         1.0/8/pow3(1 - S)

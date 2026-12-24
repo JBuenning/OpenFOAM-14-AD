@@ -112,7 +112,7 @@ int main(int argc, char *argv[])
         if (y[celli] <= yblv)
         {
             mask[celli] = 1;
-            U[celli] *= ::pow(y[celli]/yblv, (1.0/7.0));
+            U[celli] *= pow(y[celli]/yblv, (1.0/7.0));
         }
     }
     mask.correctBoundaryConditions();
@@ -138,7 +138,7 @@ int main(int argc, char *argv[])
         tmp<volScalarField> tnut = turbulence->nut();
         volScalarField& nut = const_cast<volScalarField&>(tnut());
         volScalarField S(mag(dev(symm(fvc::grad(U)))));
-        nut = (1 - mask)*nut + mask*sqr(kappa*min(y, ybl))*::sqrt(2)*S;
+        nut = (1 - mask)*nut + mask*sqr(kappa*min(y, ybl))*sqrt(2.0)*S;
 
         // Do not correct BC - wall functions will 'undo' manipulation above
         // by using nut from turbulence model
@@ -166,7 +166,7 @@ int main(int argc, char *argv[])
         // Turbulence epsilon
         tmp<volScalarField> tepsilon = turbulence->epsilon();
         volScalarField& epsilon = const_cast<volScalarField&>(tepsilon());
-        scalar ce0 = ::pow(Cmu, 0.75)/kappa;
+        scalar ce0 = pow(Cmu, 0.75)/kappa;
         epsilon = (1 - mask)*epsilon + mask*ce0*k*sqrt(k)/min(y, ybl);
 
         // Do not correct BC - G set by the wall-functions is not available

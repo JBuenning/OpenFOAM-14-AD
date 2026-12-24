@@ -381,7 +381,7 @@ void Foam::medialAxisMeshMover::update(const dictionary& coeffDict)
         (
             "slipFeatureAngle",
             units::degrees,
-            featureAngle/2
+            scalar(featureAngle/2)
         );
 
     //- Smooth internal normals

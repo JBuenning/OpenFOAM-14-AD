@@ -76,8 +76,11 @@ Foam::chemistryTabulationMethods::ISAT::ISAT
         coeffDict.lookupOrDefault
         (
             "maxDepthFactor",
-            (chemisTree_.maxNLeafs() - 1)
-           /(Foam::log(scalar(chemisTree_.maxNLeafs()))/Foam::log(2.0))
+            scalar
+            (
+                (chemisTree_.maxNLeafs() - 1)
+               /(Foam::log(scalar(chemisTree_.maxNLeafs()))/Foam::log(2.0))
+            )
         )
     ),
     minBalanceThreshold_

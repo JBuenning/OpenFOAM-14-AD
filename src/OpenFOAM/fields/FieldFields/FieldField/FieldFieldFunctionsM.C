@@ -39,7 +39,7 @@ void Func                                                                      \
 {                                                                              \
     forAll(res, i)                                                             \
     {                                                                          \
-        ::Foam::Func(res[i], f[i]);                                                    \
+        Func(res[i], f[i]);                                                    \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -53,7 +53,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         FieldField<Field, ReturnType>::NewCalculatedType(f)                    \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), f);                                                       \
+    Func(tRes.ref(), f);                                                       \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -64,7 +64,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
 )                                                                              \
 {                                                                              \
     tmp<FieldField<Field, ReturnType>> tRes(New(tf));                          \
-    ::Foam::Func(tRes.ref(), tf());                                                    \
+    Func(tRes.ref(), tf());                                                    \
     tf.clear();                                                                \
     return tRes;                                                               \
 }
@@ -83,7 +83,7 @@ void OpFunc                                                                    \
 {                                                                              \
     forAll(res, i)                                                             \
     {                                                                          \
-        ::Foam::OpFunc(res[i], f[i]);                                          \
+        OpFunc(res[i], f[i]);                                                  \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -97,7 +97,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         FieldField<Field, Type>::NewCalculatedType(f)                          \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), f);                                             \
+    OpFunc(tRes.ref(), f);                                                     \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -108,7 +108,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
 )                                                                              \
 {                                                                              \
     tmp<FieldField<Field, ReturnType>> tRes(New(tf));                          \
-    ::Foam::OpFunc(tRes.ref(), tf());                                          \
+    OpFunc(tRes.ref(), tf());                                                  \
     tf.clear();                                                                \
     return tRes;                                                               \
 }
@@ -128,7 +128,7 @@ void Func                                                                      \
 {                                                                              \
     forAll(f, i)                                                               \
     {                                                                          \
-        ::Foam::Func(f[i], f1[i], f2[i]);                                              \
+        Func(f[i], f1[i], f2[i]);                                              \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -143,7 +143,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         FieldField<Field, Type1>::NewCalculatedType(f1)                        \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), f1, f2);                                                  \
+    Func(tRes.ref(), f1, f2);                                                  \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -158,7 +158,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type2>::New(tf2)                 \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), f1, tf2());                                               \
+    Func(tRes.ref(), f1, tf2());                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -174,7 +174,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type1>::New(tf1)                 \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), tf1(), f2);                                               \
+    Func(tRes.ref(), tf1(), f2);                                               \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -190,7 +190,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         reuseTmpTmpFieldField<Field, ReturnType, Type1, Type2>::New(tf1, tf2)  \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), tf1(), tf2());                                            \
+    Func(tRes.ref(), tf1(), tf2());                                            \
     tf1.clear();                                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
@@ -211,7 +211,7 @@ void Func                                                                      \
 {                                                                              \
     forAll(f, i)                                                               \
     {                                                                          \
-        ::Foam::Func(f[i], s, f2[i]);                                                  \
+        Func(f[i], s, f2[i]);                                                  \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -226,7 +226,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         FieldField<Field, Type2>::NewCalculatedType(f2)                        \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), s, f2);                                                   \
+    Func(tRes.ref(), s, f2);                                                   \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -241,7 +241,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type2>::New(tf2)                 \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), s, tf2());                                                \
+    Func(tRes.ref(), s, tf2());                                                \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }
@@ -259,7 +259,7 @@ void Func                                                                      \
 {                                                                              \
     forAll(f, i)                                                               \
     {                                                                          \
-        ::Foam::Func(f[i], f1[i], s);                                                  \
+        Func(f[i], f1[i], s);                                                  \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -274,7 +274,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         FieldField<Field, Type1>::NewCalculatedType(f1)                        \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), f1, s);                                                   \
+    Func(tRes.ref(), f1, s);                                                   \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -289,7 +289,7 @@ tmp<FieldField<Field, ReturnType>> Func                                        \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type1>::New(tf1)                 \
     );                                                                         \
-    ::Foam::Func(tRes.ref(), tf1(), s);                                                \
+    Func(tRes.ref(), tf1(), s);                                                \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }
@@ -314,7 +314,7 @@ void OpFunc                                                                    \
 {                                                                              \
     forAll(f, i)                                                               \
     {                                                                          \
-        ::Foam::OpFunc(f[i], f1[i], f2[i]);                                    \
+        OpFunc(f[i], f1[i], f2[i]);                                            \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -329,7 +329,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         FieldField<Field, ReturnType>::NewCalculatedType(f1)                   \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), f1, f2);                                        \
+    OpFunc(tRes.ref(), f1, f2);                                                \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -344,7 +344,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type2>::New(tf2)                 \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), f1, tf2());                                     \
+    OpFunc(tRes.ref(), f1, tf2());                                             \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -360,7 +360,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type1>::New(tf1)                 \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), tf1(), f2);                                     \
+    OpFunc(tRes.ref(), tf1(), f2);                                             \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }                                                                              \
@@ -376,7 +376,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         reuseTmpTmpFieldField<Field, ReturnType, Type1, Type2>::New(tf1, tf2)  \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), tf1(), tf2());                                  \
+    OpFunc(tRes.ref(), tf1(), tf2());                                          \
     tf1.clear();                                                               \
     tf2.clear();                                                               \
     return tRes;                                                               \
@@ -397,7 +397,7 @@ void OpFunc                                                                    \
 {                                                                              \
     forAll(f, i)                                                               \
     {                                                                          \
-        ::Foam::OpFunc(f[i], s, f2[i]);                                        \
+        OpFunc(f[i], s, f2[i]);                                                \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -412,7 +412,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         FieldField<Field, Type2>::NewCalculatedType(f2)                        \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), s, f2);                                         \
+    OpFunc(tRes.ref(), s, f2);                                                 \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -427,7 +427,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type2>::New(tf2)                 \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), s, tf2());                                      \
+    OpFunc(tRes.ref(), s, tf2());                                              \
     tf2.clear();                                                               \
     return tRes;                                                               \
 }
@@ -445,7 +445,7 @@ void OpFunc                                                                    \
 {                                                                              \
     forAll(f, i)                                                               \
     {                                                                          \
-        ::Foam::OpFunc(f[i], f1[i], s);                                        \
+        OpFunc(f[i], f1[i], s);                                                \
     }                                                                          \
 }                                                                              \
                                                                                \
@@ -460,7 +460,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         FieldField<Field, Type1>::NewCalculatedType(f1)                        \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), f1, s);                                         \
+    OpFunc(tRes.ref(), f1, s);                                                 \
     return tRes;                                                               \
 }                                                                              \
                                                                                \
@@ -475,7 +475,7 @@ tmp<FieldField<Field, ReturnType>> operator Op                                 \
     (                                                                          \
         reuseTmpFieldField<Field, ReturnType, Type1>::New(tf1)                 \
     );                                                                         \
-    ::Foam::OpFunc(tRes.ref(), tf1(), s);                                      \
+    OpFunc(tRes.ref(), tf1(), s);                                              \
     tf1.clear();                                                               \
     return tRes;                                                               \
 }

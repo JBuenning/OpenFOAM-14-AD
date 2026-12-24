@@ -211,7 +211,7 @@ Foam::LagrangianSubMesh Foam::Lagrangian::diskInjection::modify
     // Calculate the number of particles to inject. Round down to get an
     // integer number. Store the excess to apply at a later time.
     const scalar number = numberRate_->integral(t0, t1) + numberDeferred_;
-    const label numberInt = floor(number);
+    const label numberInt = passiveValue(floor(number));
     numberDeferred_ = number - numberInt;
 
     // Inject at random times throughout the time-step
@@ -247,8 +247,8 @@ Foam::LagrangianSubMesh Foam::Lagrangian::diskInjection::modify
     const pointField positions(centre + r*radial());
 
     // Locate within the mesh
-    barycentricField coordinates(number);
-    labelField celli(number, -1), facei(number), faceTrii(number);
+    barycentricField coordinates(numberInt);
+    labelField celli(numberInt, -1), facei(numberInt), faceTrii(numberInt);
     const List<LagrangianMesh::location> locations =
         mesh.locate
         (

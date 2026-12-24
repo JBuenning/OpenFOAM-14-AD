@@ -64,7 +64,7 @@ label sizeCoeffToRefinement
     const scalar sizeCoeff
 )
 {
-     return round(::log(level0Coeff/sizeCoeff)/::log(2));
+     return round(passiveValue(log(level0Coeff/sizeCoeff)/log(2.0)));
 }
 
 

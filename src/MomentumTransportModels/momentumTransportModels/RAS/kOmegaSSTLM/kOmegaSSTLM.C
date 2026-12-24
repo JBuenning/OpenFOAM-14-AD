@@ -127,15 +127,16 @@ kOmegaSSTLM<BasicMomentumTransportModel>::ReThetac() const
 
         ReThetac[celli] =
             ReThetat <= 1870
-          ?
-            ReThetat
-          - 396.035e-2
-          + 120.656e-4*ReThetat
-          - 868.230e-6*sqr(ReThetat)
-          + 696.506e-9*pow3(ReThetat)
-          - 174.105e-12*pow4(ReThetat)
-          :
-            ReThetat - 593.11 - 0.482*(ReThetat - 1870);
+          ? scalar
+            (
+                ReThetat
+              - 396.035e-2
+              + 120.656e-4*ReThetat
+              - 868.230e-6*sqr(ReThetat)
+              + 696.506e-9*pow3(ReThetat)
+              - 174.105e-12*pow4(ReThetat)
+            )
+          : scalar(ReThetat - 593.11 - 0.482*(ReThetat - 1870));
     }
 
     return tReThetac;
@@ -249,17 +250,21 @@ kOmegaSSTLM<BasicMomentumTransportModel>::ReThetat0
             {
                 const scalar Flambda =
                     dUsds[celli] <= 0
-                  ?
-                    1
-                  - (
-                     - 12.986*lambda
-                     - 123.66*sqr(lambda)
-                     - 405.689*pow3(lambda)
-                    )*exp(-pow(Tu/1.5, 1.5))
-                  :
-                    1
-                  + 0.275*(1 - exp(-35*lambda))
-                   *exp(-Tu/0.5);
+                  ? scalar
+                    (
+                        1
+                      - (
+                         - 12.986*lambda
+                         - 123.66*sqr(lambda)
+                         - 405.689*pow3(lambda)
+                        )*exp(-pow(Tu/1.5, 1.5))
+                    )
+                  : scalar
+                    (
+                        1
+                      + 0.275*(1 - exp(-35*lambda))
+                       *exp(-Tu/0.5)
+                    );
 
                 thetat =
                     (1173.51 - 589.428*Tu + 0.2196/sqr(Tu))
@@ -270,17 +275,21 @@ kOmegaSSTLM<BasicMomentumTransportModel>::ReThetat0
             {
                 const scalar Flambda =
                     dUsds[celli] <= 0
-                  ?
-                    1
-                  - (
-                      -12.986*lambda
-                      -123.66*sqr(lambda)
-                      -405.689*pow3(lambda)
-                    )*exp(-pow(Tu/1.5, 1.5))
-                  :
-                    1
-                  + 0.275*(1 - exp(-35*lambda))
-                   *exp(-2*Tu);
+                  ? scalar
+                    (
+                        1
+                      - (
+                          -12.986*lambda
+                          -123.66*sqr(lambda)
+                          -405.689*pow3(lambda)
+                        )*exp(-pow(Tu/1.5, 1.5))
+                    )
+                  : scalar
+                    (
+                        1
+                      + 0.275*(1 - exp(-35*lambda))
+                       *exp(-2*Tu)
+                    );
 
                 thetat =
                     331.50*pow((Tu - 0.5658), -0.671)
@@ -487,7 +496,7 @@ void kOmegaSSTLM<BasicMomentumTransportModel>::correctReThetatGammaInt()
         fvConstraints.constrain(ReThetatEqn.ref());
         solve(ReThetatEqn);
         fvConstraints.constrain(ReThetat_);
-        bound(ReThetat_, 0);
+        bound(ReThetat_, scalar(0));
     }
 
     const volScalarField::Internal ReThetac(this->ReThetac());
@@ -524,7 +533,7 @@ void kOmegaSSTLM<BasicMomentumTransportModel>::correctReThetatGammaInt()
         fvConstraints.constrain(gammaIntEqn.ref());
         solve(gammaIntEqn);
         fvConstraints.constrain(gammaInt_);
-        bound(gammaInt_, 0);
+        bound(gammaInt_, scalar(0));
     }
 
     const volScalarField::Internal Freattach(exp(-pow4(RT/20.0)));

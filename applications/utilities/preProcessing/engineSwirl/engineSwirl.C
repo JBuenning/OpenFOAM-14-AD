@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
     forAll(mesh.C(), celli)
     {
         vector c = mesh.C()[celli] - swirlCenter;
-        scalar r = ::pow(sqr(c & xT) + sqr(c & yT), 0.5);
+        scalar r = pow(sqr(c & xT) + sqr(c & yT), 0.5);
 
         if (r <= cylinderRadius)
         {

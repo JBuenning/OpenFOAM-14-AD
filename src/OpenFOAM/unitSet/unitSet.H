@@ -181,7 +181,7 @@ public:
 
         //- Convert a value to standard units
         template<class T>
-        T toStandard(const T&) const;
+        evalType<T> toStandard(const T&) const;
 
         //- Convert a value to standard units
         template<class T>
@@ -189,7 +189,7 @@ public:
 
         //- Convert a value to user units
         template<class T>
-        T toUser(const T&) const;
+        evalType<T> toUser(const T&) const;
 
         //- Convert a value to user units
         template<class T>

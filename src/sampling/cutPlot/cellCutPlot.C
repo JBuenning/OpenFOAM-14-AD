@@ -668,7 +668,7 @@ List<weight> calcInterpolatingWeights
                             cells[celli],
                             cAddrs[celli],
                             cellVolumes[celli],
-                            cellVF/cellVolumes[celli],
+                            scalar(cellVF/cellVolumes[celli]),
                             cutPoly::cellCuts
                             (
                                 cells[celli],
@@ -701,7 +701,7 @@ List<weight> calcInterpolatingWeights
                             cells[celli],
                             cAddrs[celli],
                             cellVolumes[celli],
-                            cellVF/cellVolumes[celli],
+                            scalar(cellVF/cellVolumes[celli]),
                             cCutsMid,
                             faces,
                             faceAreas,
@@ -747,7 +747,7 @@ List<weight> calcInterpolatingWeights
                             cells[celli],
                             cAddrs[celli],
                             cellVolumes[celli],
-                            cellVF/cellVolumes[celli],
+                            scalar(cellVF/cellVolumes[celli]),
                             cCutsMid,
                             faces,
                             faceAreas,
@@ -772,7 +772,7 @@ List<weight> calcInterpolatingWeights
                             cells[celli],
                             cAddrs[celli],
                             cellVolumes[celli],
-                            cellVF/cellVolumes[celli],
+                            scalar(cellVF/cellVolumes[celli]),
                             cutPoly::cellCuts
                             (
                                 cells[celli],

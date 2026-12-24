@@ -139,7 +139,7 @@ void Foam::reactionRateFlameAreaModels::relaxation::correct
     );
 
     omega_.min(omega0);
-    omega_.max(0.0);
+    omega_.max(scalar(0));
 }
 
 

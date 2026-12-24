@@ -399,7 +399,14 @@ void Foam::refinementRegions::findHigherLevel
                 {
                     const label level
                     (
-                        log2(cellsAcrossSpan_[shelli]*level0EdgeLength/span) + 1
+                        passiveValue
+                        (
+                            log2
+                            (
+                                cellsAcrossSpan_[shelli]*level0EdgeLength/span
+                            )
+                          + 1
+                        )
                     );
 
                     maxLevel[candidateMap[candidatei]] = min(levels[0], level);

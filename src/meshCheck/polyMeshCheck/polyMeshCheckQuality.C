@@ -72,7 +72,7 @@ scalar checkNonOrtho
                     << " between cells " << mesh.faceOwner()[facei]
                     << " and " << nei
                     << ": Angle = "
-                    << radToDeg(::acos(dDotS))
+                    << radToDeg(acos(dDotS))
                     << " deg." << endl;
             }
 
@@ -89,7 +89,7 @@ scalar checkNonOrtho
                     << " between cells " << mesh.faceOwner()[facei]
                     << " and " << nei
                     << ": Angle = "
-                    << radToDeg(::acos(dDotS))
+                    << radToDeg(acos(dDotS))
                     << " deg." << endl;
             }
 
@@ -214,7 +214,7 @@ bool Foam::meshCheck::checkFaceOrthogonality
     const polyBoundaryMesh& patches = mesh.boundary();
 
     // Severe nonorthogonality threshold
-    const scalar severeNonorthogonalityThreshold = ::cos(orthWarn);
+    const scalar severeNonorthogonalityThreshold = cos(orthWarn);
 
     // Calculate coupled cell centre
     pointField neiCc(mesh.nFaces() - mesh.nInternalFaces());
@@ -348,8 +348,8 @@ bool Foam::meshCheck::checkFaceOrthogonality
         if (nDDotS > 0)
         {
             Info<< "Mesh non-orthogonality Max: "
-                << radToDeg(::acos(minDDotS))
-                << " average: " << radToDeg(::acos(sumDDotS/nDDotS))
+                << radToDeg(acos(minDDotS))
+                << " average: " << radToDeg(acos(sumDDotS/nDDotS))
                 << endl;
         }
     }

@@ -153,7 +153,7 @@ void Foam::LagrangianEqn<Type>::opFinalise
             other.mesh().sub(other.S0Ptr_->internalField())
         );
 
-        other.mesh().group() == LagrangianGroup::none ? S0 = Zero : S0 *= -1;
+        other.mesh().group() == LagrangianGroup::none ? S0 = Zero : S0 *= scalar(-1);
 
         if (other.Su.valid()) S0 += other.Su.S();
         if (other.Sp.valid()) S0 += other.Sp.Su(other)->S();

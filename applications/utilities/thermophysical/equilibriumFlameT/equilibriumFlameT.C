@@ -218,7 +218,7 @@ int main(int argc, char *argv[])
                     min
                     (
                         CO2BreakUp.Kn(P, equilibriumFlameTemperature, N)
-                       /::sqrt(max(ores, 0.001)),
+                       /sqrt(max(ores, 0.001)),
                         1.0
                     );
 
@@ -226,7 +226,7 @@ int main(int argc, char *argv[])
                     min
                     (
                         H2OBreakUp.Kn(P, equilibriumFlameTemperature, N)
-                       /::sqrt(max(ores, 0.001)),
+                       /sqrt(max(ores, 0.001)),
                         1.0
                     );
 

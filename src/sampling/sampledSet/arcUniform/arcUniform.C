@@ -105,7 +105,7 @@ Foam::sampledSets::arcUniform::arcUniform
     radial_(dict.lookup<vector>("radial")),
     startAngle_(dict.lookup<scalar>("startAngle")),
     endAngle_(dict.lookup<scalar>("endAngle")),
-    nPoints_(dict.lookup<scalar>("nPoints"))
+    nPoints_(dict.lookup<label>("nPoints"))
 {}
 
 

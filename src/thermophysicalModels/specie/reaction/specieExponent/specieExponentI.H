@@ -92,7 +92,7 @@ inline Foam::specieExponent Foam::specieExponent::operator-() const
     }
     else
     {
-        return -scalarExponent_;
+        return scalar(-scalarExponent_);
     }
 }
 
@@ -126,7 +126,7 @@ inline Foam::specieExponent Foam::operator+
     }
     else
     {
-        return a.scalarExponent_ + b.scalarExponent_;
+        return scalar(a.scalarExponent_ + b.scalarExponent_);
     }
 }
 

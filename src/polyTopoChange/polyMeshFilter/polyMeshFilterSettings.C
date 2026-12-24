@@ -41,7 +41,7 @@ Foam::polyMeshFilterSettings::polyMeshFilterSettings(const dictionary& dict)
     minLen_(collapseEdgesCoeffDict_.lookup<scalar>("minimumEdgeLength")),
     maxCos_
     (
-        ::cos
+        cos
         (
             collapseEdgesCoeffDict_.lookup<scalar>
             (
@@ -96,7 +96,7 @@ void Foam::polyMeshFilterSettings::writeSettings(Ostream& os) const
     os  << "Merging:" << nl
         << "    edges with length less than " << minLen() << " meters" << nl
         << "    edges split by a point with edges in line to within "
-        << radToDeg(::acos(maxCos())) << " degrees" << nl
+        << radToDeg(acos(maxCos())) << " degrees" << nl
         << "    Minimum edge length reduction factor = "
         << edgeReductionFactor() << nl
         << endl;

@@ -994,7 +994,7 @@ void Foam::syncTools::syncPointList
     const polyMesh& mesh,
     List<T>& pointValues,
     const CombineOp& cop,
-    const T& nullValue,
+    const nonDeduced<T>& nullValue,
     const TransformOp& top
 )
 {
@@ -1038,7 +1038,7 @@ void Foam::syncTools::syncPointList
     const labelList& meshPoints,
     List<T>& pointValues,
     const CombineOp& cop,
-    const T& nullValue,
+    const nonDeduced<T>& nullValue,
     const TransformOp& top
 )
 {
@@ -1151,7 +1151,7 @@ void Foam::syncTools::syncEdgeList
     const polyMesh& mesh,
     List<T>& edgeValues,
     const CombineOp& cop,
-    const T& nullValue,
+    const nonDeduced<T>& nullValue,
     const TransformOp& top
 )
 {
@@ -1240,7 +1240,7 @@ void Foam::syncTools::syncEdgeList
     const labelList& meshEdges,
     List<T>& edgeValues,
     const CombineOp& cop,
-    const T& nullValue,
+    const nonDeduced<T>& nullValue,
     const TransformOp& top
 )
 {

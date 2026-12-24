@@ -121,7 +121,7 @@ bool Foam::functionObjects::histogram::write()
     {
         forAll(field, celli)
         {
-            const label bini = (field[celli] - min_)/delta;
+            const label bini = passiveValue((field[celli] - min_)/delta);
             if (bini >= 0 && bini < nBins_)
             {
                 volFrac[bini] += V[celli];
@@ -134,7 +134,7 @@ bool Foam::functionObjects::histogram::write()
         forAll(zoneCells, i)
         {
             const label celli = zoneCells[i];
-            const label bini = (field[celli] - min_)/delta;
+            const label bini = passiveValue((field[celli] - min_)/delta);
             if (bini >= 0 && bini < nBins_)
             {
                 volFrac[bini] += V[celli];

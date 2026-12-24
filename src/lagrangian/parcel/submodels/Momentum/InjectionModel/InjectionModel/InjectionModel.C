@@ -489,7 +489,7 @@ Foam::InjectionModel<CloudType>::InjectionModel(CloudType& owner)
     massInjected_(this->template getModelProperty<scalar>("massInjected")),
     nParcelsInjected_
     (
-        this->template getModelProperty<scalar>("nParcelsInjected")
+        this->template getModelProperty<doubleScalar>("nParcelsInjected")
     ),
     massDeferred_
     (
@@ -518,7 +518,7 @@ Foam::InjectionModel<CloudType>::InjectionModel
     massInjected_(this->template getModelProperty<scalar>("massInjected")),
     nParcelsInjected_
     (
-        this->template getModelProperty<scalar>("nParcelsInjected")
+        this->template getModelProperty<doubleScalar>("nParcelsInjected")
     ),
     massDeferred_
     (
@@ -603,7 +603,7 @@ template<class CloudType>
 Foam::scalar Foam::InjectionModel<CloudType>::averageParcelMass()
 {
     const scalar deltaT =
-        this->owner().solution().transient() ? timeEnd() - timeStart() : 1;
+        this->owner().solution().transient() ? scalar(timeEnd() - timeStart()) : 1;
 
     return massToInject(0, deltaT)/nParcelsToInject(0, deltaT);
 }

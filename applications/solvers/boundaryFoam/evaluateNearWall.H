@@ -11,7 +11,7 @@
     const scalar magUp = mag(U[cellId] - U.boundaryField()[patchId][faceId]);
 
     const scalar tauw = flowDirection & tau;
-    const scalar uTau = ::sqrt(mag(tauw));
+    const scalar uTau = sqrt(mag(tauw));
 
     const scalar yPlus = uTau*y[cellId]/(nu + rootVSmall);
     const scalar uPlus = magUp/(uTau + rootVSmall);

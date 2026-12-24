@@ -813,8 +813,8 @@ Foam::labelList Foam::repatchMesh::getNearest
                 label rightFacei = rightFaces[rightInfo.index()];
                 label leftFacei = leftFaces[leftInfo.index()];
 
-                label rightDist = mag(rightInfo.hitPoint()-ctr);
-                label leftDist = mag(leftInfo.hitPoint()-ctr);
+                label rightDist = passiveValue(mag(rightInfo.hitPoint()-ctr));
+                label leftDist = passiveValue(mag(leftInfo.hitPoint()-ctr));
 
                 scalar rightSign = n & ns[rightFacei];
                 scalar leftSign = n & ns[leftFacei];
@@ -949,7 +949,7 @@ void Foam::repatchMesh::setFeatureEdges(const scalar minCos)
 
                     const vector& n1 = mesh().faceNormals()[face1I];
 
-                    float cosAng = n0 & n1;
+                    float cosAng = passiveValue(n0 & n1);
 
                     if (cosAng < minCos)
                     {

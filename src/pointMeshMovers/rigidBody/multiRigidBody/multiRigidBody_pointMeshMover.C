@@ -388,7 +388,7 @@ void Foam::pointMeshMovers::multiRigidBody::topoChange
             }
             else
             {
-                bodyMeshes_[bi].weight_ = 0;
+                bodyMeshes_[bi].weight_ = scalar(0);
             }
         }
 

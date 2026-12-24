@@ -1336,10 +1336,16 @@ bool Foam::fvMeshTopoChangers::refiner::update()
             {
                 maxRefinement = max
                 (
-                    selectRefineCandidates
+                    label
                     (
-                        refineCells,
-                        refinementRegions.subDict(iter().keyword())
+                        passiveValue
+                        (
+                            selectRefineCandidates
+                            (
+                                refineCells,
+                                refinementRegions.subDict(iter().keyword())
+                            )
+                        )
                     ),
                     maxRefinement
                 );
@@ -1347,7 +1353,8 @@ bool Foam::fvMeshTopoChangers::refiner::update()
         }
         else
         {
-            maxRefinement = selectRefineCandidates(refineCells, dict_);
+            maxRefinement =
+                passiveValue(selectRefineCandidates(refineCells, dict_));
         }
 
         // Extend with a buffer layer to prevent neighbouring points

@@ -415,7 +415,7 @@ void Foam::motionSmootherAlgo::correct()
 {
     oldPoints_ = mesh_.points();
 
-    scale_ = 1.0;
+    scale_ = scalar(1);
 
     // No need to update twoDmotion corrector since only holds edge labels
     // which will remain the same as before. So unless the mesh was distorted

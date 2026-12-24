@@ -26,7 +26,7 @@ License
 template<class CloudType>
 Foam::label Foam::PatchPostProcessing<CloudType>::maxStoredParcels() const
 {
-    return maxStoredParcels_;
+    return passiveValue(maxStoredParcels_);
 }
 
 

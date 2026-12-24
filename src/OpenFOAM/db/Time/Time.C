@@ -1198,7 +1198,7 @@ Foam::Time& Foam::Time::operator++()
         // If the time is very close to zero reset to zero
         if (mag(value()) < 10*small*deltaT_)
         {
-            setTime(0, timeIndex_);
+            setTime(scalar(0), timeIndex_);
         }
 
         if (sigStopAtWriteNow_.active() || sigWriteNow_.active())

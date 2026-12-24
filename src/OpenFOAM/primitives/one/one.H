@@ -86,6 +86,13 @@ public:
         {
             return 1;
         }
+
+        //- Return 1 for CoDiPack active types (e.g. adScalar), as for zero
+        template<class T, class = typename T::Tape>
+        inline operator T() const
+        {
+            return T(1.0);
+        }
 };
 
 

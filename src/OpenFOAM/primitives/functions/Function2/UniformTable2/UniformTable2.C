@@ -135,10 +135,10 @@ Type Foam::Function2s::UniformTable<Type>::dfdp
 ) const
 {
     const scalar ndp = (p - low_.first())/deltax_;
-    const label ip = ndp;
+    const label ip = passiveValue(ndp);
 
     const scalar ndT = (T - low_.second())/deltay_;
-    const label iT = ndT;
+    const label iT = passiveValue(ndT);
 
     checkRange(p, ndp, ip, T, ndT, iT);
 
@@ -163,10 +163,10 @@ Type Foam::Function2s::UniformTable<Type>::dfdT
 ) const
 {
     const scalar ndp = (p - low_.first())/deltax_;
-    const label ip = ndp;
+    const label ip = passiveValue(ndp);
 
     const scalar ndT = (T - low_.second())/deltay_;
-    const label iT = ndT;
+    const label iT = passiveValue(ndT);
 
     checkRange(p, ndp, ip, T, ndT, iT);
 

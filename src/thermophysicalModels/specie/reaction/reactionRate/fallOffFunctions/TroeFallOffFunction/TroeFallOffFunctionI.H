@@ -102,7 +102,7 @@ inline Foam::scalar Foam::TroeFallOffFunction::ddT
       + Tss_/sqr(T)*exp(-Tss_/T);
 
     const scalar logFcent = log10(max(Fcent, small));
-    const scalar dlogFcentdT = Fcent >= small ? dFcentdT/Fcent/logTen : 0;
+    const scalar dlogFcentdT = Fcent >= small ? scalar(dFcentdT/Fcent/logTen) : 0;
 
     const scalar c = -0.4 - 0.67*logFcent;
     const scalar dcdT = -0.67*dlogFcentdT;
@@ -133,7 +133,7 @@ inline Foam::scalar Foam::TroeFallOffFunction::ddPr
     static const scalar logTen = log(scalar(10));
 
     const scalar logPr = log10(max(Pr, small));
-    const scalar dlogPrdPr = Pr >= small ? 1/(logTen*Pr) : 0;
+    const scalar dlogPrdPr = Pr >= small ? scalar(1/(logTen*Pr)) : 0;
 
     const scalar Fcent =
         (1 - alpha_)*exp(-T/Tsss_)

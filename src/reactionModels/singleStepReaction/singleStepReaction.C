@@ -60,15 +60,20 @@ void Foam::reactionModels::singleStepReaction::massAndAirStoichRatios()
     const label O2Index = thermo_.species()["O2"];
     const scalar Wu = thermo_.WiValue(fuelIndex_);
 
-    stoicRatio_ =
+    stoicRatio_ = scalar
+    (
         (
             thermo_.WiValue(thermo_.defaultSpecie())
            *specieStoichCoeffs_[thermo_.defaultSpecie()]
           + thermo_.WiValue(O2Index)*mag(specieStoichCoeffs_[O2Index])
-        )/(Wu*mag(specieStoichCoeffs_[fuelIndex_]));
+        )/(Wu*mag(specieStoichCoeffs_[fuelIndex_]))
+    );
 
-    s_ = thermo_.WiValue(O2Index)*mag(specieStoichCoeffs_[O2Index])
-        /(Wu*mag(specieStoichCoeffs_[fuelIndex_]));
+    s_ = scalar
+    (
+        thermo_.WiValue(O2Index)*mag(specieStoichCoeffs_[O2Index])
+       /(Wu*mag(specieStoichCoeffs_[fuelIndex_]))
+    );
 
     Info << "stoichiometric air-fuel ratio: " << stoicRatio_.value() << endl;
     Info << "stoichiometric oxygen-fuel ratio: " << s_.value() << endl;
@@ -223,7 +228,7 @@ Foam::reactionModels::singleStepReaction::R(volScalarField& Y) const
         const volScalarField fres(this->fres(specieI));
         wSpecie /= max(fNorm*(Y - fres), scalar(1e-2));
 
-        return -fNorm*wSpecie*fres + fNorm*fvm::Sp(wSpecie, Y);
+        return -fNorm*wSpecie*fres + scalar(fNorm)*fvm::Sp(wSpecie, Y);
     }
     else
     {

@@ -93,7 +93,7 @@ addRadialActuationDiskAxialInertialResistance
     if (upstreamCellId_ != -1)
     {
         upU =  U[upstreamCellId_];
-        upRho = rho[upstreamCellId_];
+        upRho = scalar(rho[upstreamCellId_]);
     }
     reduce(upU, minOp<vector>());
     reduce(upRho, minOp<scalar>());

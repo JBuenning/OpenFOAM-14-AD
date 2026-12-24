@@ -85,7 +85,7 @@ Type Foam::sampledSurface::average(const Field<Type>& field) const
     reduce(value, sumOp<Type>());
 
     // avoid divide-by-zero
-    if (area())
+    if (area() != 0)
     {
         return value/area();
     }

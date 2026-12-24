@@ -215,11 +215,13 @@ Foam::scalar Foam::PatchFlowRateInjection<CloudType>::nParcelsToInject
 
         const scalar volumeFlowRateToInject =
             volumeRatio_.valid()
-          ? volumeRatio_->value(tMid)
-           *volumetricFlowRate()
-          : massRatio_->value(tMid)
-           *massFlowRate()
-           /this->owner().constProps().rho0();
+          ? scalar(volumeRatio_->value(tMid)*volumetricFlowRate())
+          : scalar
+            (
+                massRatio_->value(tMid)
+               *massFlowRate()
+               /this->owner().constProps().rho0()
+            );
 
         return
             parcelConcentration_
@@ -246,11 +248,13 @@ Foam::scalar Foam::PatchFlowRateInjection<CloudType>::massToInject
 
         const scalar massFlowRateToInject =
             volumeRatio_.valid()
-          ? volumeRatio_->value(tMid)
-           *volumetricFlowRate()
-           *this->owner().constProps().rho0()
-          : massRatio_->value(tMid)
-           *massFlowRate();
+          ? scalar
+            (
+                volumeRatio_->value(tMid)
+               *volumetricFlowRate()
+               *this->owner().constProps().rho0()
+            )
+          : scalar(massRatio_->value(tMid)*massFlowRate());
 
         return
             massFlowRateToInject

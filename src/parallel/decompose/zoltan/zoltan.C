@@ -115,7 +115,7 @@ static void get_vertex_list
 
         for(int j=0; j<wgt_dim; j++)
         {
-            obj_wgts[wgt_dim*i + j] = weights[wgt_dim*i + j];
+            obj_wgts[wgt_dim*i + j] = Foam::passiveValue(weights[wgt_dim*i + j]);
         }
     }
 
@@ -165,7 +165,7 @@ static void get_geom_list
 
         for (Foam::direction cmpt=0; cmpt<Foam::vector::nComponents; cmpt++)
         {
-            *p++ = pt[cmpt];
+            *p++ = Foam::passiveValue(pt[cmpt]);
         }
     }
 

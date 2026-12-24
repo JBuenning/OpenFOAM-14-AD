@@ -472,7 +472,7 @@ void Foam::ConeInjection<CloudType>::setProperties
         {
             const scalar pAmbient = this->owner().pAmbient();
             const scalar rho = parcel.rho();
-            const scalar Umag = ::sqrt(2*(Pinj_->value(t) - pAmbient)/rho);
+            const scalar Umag = sqrt(2*(Pinj_->value(t) - pAmbient)/rho);
             parcel.U() = Umag*dirVec;
             break;
         }
